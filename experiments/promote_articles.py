@@ -157,6 +157,24 @@ SPECS = {
         "tags": ["Brown Dust 2", "Brave Nine", "GAMFS N", "Game history"],
         "categories": ["Game history", "Game culture"],
     },
+    "brown-dust-2-cartridge-design.md": {
+        "description": "How Brown Dust 2 hooks players with tonal whiplash: cozy 90s pixel town exploration, bold full-screen 2D skill cutscenes, and tactical knockback-and-chain grid puzzles.",
+        "summary": "Cozy pixel towns, cheeky full-screen cutscenes, and surprisingly sharp grid puzzles.",
+        "tags": ["Brown Dust 2", "Brave Nine", "GAMFS N", "Game design"],
+        "categories": ["Game design", "Game history"],
+    },
+    "brown-dust-2-glupy-diner-fated-guests.md": {
+        "description": "How Glupy Diner and Fated Guests work in Brown Dust 2: costume triggers, daily GluTalk encounters, and unlocking touch-interactive Live2D scenes.",
+        "summary": "Own the costume, chat on GluTalk, and unlock interactive Live2D scenes.",
+        "tags": ["Brown Dust 2", "GAMFS N", "Game design", "Game culture"],
+        "categories": ["Game design", "Game culture"],
+    },
+    "brown-dust-2-tower-of-salvation.md": {
+        "description": "How Evil Castle's Tower of Salvation works in Brown Dust 2: 30-floor Slay-the-Spire branching runs, drafting costumes, artifacts, Lost Silver shops, and account carryover.",
+        "summary": "A 30-floor Slay-the-Spire-style roguelike built on Brown Dust 2's grid combat.",
+        "tags": ["Brown Dust 2", "GAMFS N", "Roguelike", "Game design"],
+        "categories": ["Game design"],
+    },
 }
 
 FIELDS = [
