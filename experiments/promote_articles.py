@@ -175,6 +175,18 @@ SPECS = {
         "tags": ["Brown Dust 2", "GAMFS N", "Roguelike", "Game design"],
         "categories": ["Game design"],
     },
+    "saeko-giantess-dating-sim.md": {
+        "description": "SAEKO: Giantess Dating Sim is a Steam psychological thriller disguised as a romance game—splitting between desk-drawer survival by day and lethal real-time dialogue by night.",
+        "summary": "Thumb-sized, trapped in a desk drawer, and one bad dialogue choice away from being squashed.",
+        "tags": ["SAEKO", "Visual novel", "Psychological horror", "Indie games"],
+        "categories": ["Visual novel", "Game culture"],
+    },
+    "aokana-four-rhythms-across-the-blue.md": {
+        "description": "Why Aokana - Four Rhythms Across the Blue stands out among romance visual novels: bright coastal art, four distinct heroine routes, and high-speed Flying Circus aerial matches.",
+        "summary": "Anti-gravity shoes, bright coastal skies, and one of the most polished romance visual novels on Steam.",
+        "tags": ["Aokana", "Visual novel", "Romance games", "sprite"],
+        "categories": ["Visual novel", "Game culture"],
+    },
 }
 
 FIELDS = [
