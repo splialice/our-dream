@@ -11,6 +11,10 @@ categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/labyrinthos-bad-endings.webp"
 comments: true
 lastmod: 2026-11-19T12:00:00+08:00
+series: "visual-novels"
+series_group: "Design & Production Stories"
+series_order: 3
+series_note: "What Astronauts' player survey found about bad endings vs pure-love routes, and why the studio keeps both."
 ---
 
 A studio asked its players what they expected from its games. More than 60% said they expected to find bad endings in them. About 40% said they hoped for pure love stories instead. The studio did not pick one side and delete the other; it said both matter.

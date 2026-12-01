@@ -11,6 +11,10 @@ categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/what-is-a-visual-novel.webp"
 comments: true
 lastmod: 2026-11-26T12:00:00+08:00
+series: "visual-novels"
+series_group: "Start Here"
+series_order: 1
+series_note: "The entry point: why visual novel names a reading-centered form, and why Danganronpa, Persona and Omori sit across its borders."
 type: "post"
 primary_keyword: "what is a visual novel"
 primary_question: "What is a visual novel, and why are Danganronpa, Persona and Omori all called visual novels?"

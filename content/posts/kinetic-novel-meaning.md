@@ -11,6 +11,10 @@ categories: ["Game design", "Visual novel"]
 cover: "/img/covers/kinetic-novel-meaning.webp"
 comments: true
 lastmod: 2026-11-19T12:00:00+08:00
+series: "visual-novels"
+series_group: "Terms & Boundaries"
+series_order: 3
+series_note: "How a 2004 Key brand label became the standard name for linear, choice-free visual novels."
 ---
 
 ## Short answer

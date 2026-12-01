@@ -11,6 +11,10 @@ categories: ["Game culture", "Game design"]
 cover: "/img/covers/what-is-an-otome-game.webp"
 comments: true
 lastmod: 2026-11-25T12:00:00+08:00
+series: "visual-novels"
+series_group: "Terms & Boundaries"
+series_order: 4
+series_note: "From Angelique in 1994 to modern releases: why otome names perspective and audience rather than one fixed engine."
 type: "post"
 primary_keyword: "what is an otome game"
 primary_question: "What is an otome game, and how is it different from a dating sim or a visual novel?"

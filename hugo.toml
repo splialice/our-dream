@@ -1096,7 +1096,7 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
   showArticleTitle = true                   # 是否显示文章标题（仅内部链接有效）
   showArticleDate = true                     # 是否显示文章日期（仅内部链接有效）
   showArticleSummary = true                  # 是否显示文章摘要（仅内部链接有效）
-  redirectPage = true                       # 是否启用跳转中转页（外部链接通过中转页跳转）
+  redirectPage = false                      # 是否启用跳转中转页（外部链接通过中转页跳转；2026-12-01 关闭以避免未渲染的 /go/ 成为死链）
   
   # 跳转中转页配置
   [params.linkCard.redirect]

@@ -11,6 +11,10 @@ categories: ["Game industry", "Visual novel"]
 cover: "/img/covers/watamari-debanking.webp"
 comments: true
 lastmod: 2026-11-20T10:45:00+08:00
+series: "visual-novels"
+series_group: "Design & Production Stories"
+series_order: 5
+series_note: "How bank payment-pipeline flags delayed a yuri visual novel's Steam revenue for months."
 ---
 
 A yuri visual novel was indefinitely delayed — not by a bad review or a store policy, but by a bank's anti-money-laundering checks.

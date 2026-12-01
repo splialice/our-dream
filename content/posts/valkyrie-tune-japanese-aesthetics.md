@@ -11,6 +11,10 @@ categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/valkyrie-tune-japanese-aesthetics.webp"
 comments: true
 lastmod: 2026-11-21T09:00:00+08:00
+series: "visual-novels"
+series_group: "Design & Production Stories"
+series_order: 4
+series_note: "Former Idolmaster director Akihiro Ishihara on why he refused to dilute Japanese aesthetics for overseas players."
 ---
 
 Akihiro Ishihara directed the *Idolm@ster* series. His new visual novel looks like a bright idol game — six cute girls, a hero called the Messiah, a domed city. Then it takes a sharp turn into something far stranger and more philosophical.

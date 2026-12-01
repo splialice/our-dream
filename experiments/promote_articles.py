@@ -151,6 +151,12 @@ SPECS = {
         "tags": ["Visual novel", "Danganronpa", "Persona", "Omori"],
         "categories": ["Game culture", "Visual novel"],
     },
+    "brown-dust-to-brown-dust-2.md": {
+        "description": "How Brown Dust evolved from a 2017 grid-tactics mobile game into Brown Dust 2: retro Story Pack cartridges, a post-launch story rebuild, Brave Nine's offline farewell, and walking away from Steam.",
+        "summary": "Nine years, two reinventions, and why GAMFS N chose a standalone PC client over compromising its identity.",
+        "tags": ["Brown Dust 2", "Brave Nine", "GAMFS N", "Game history"],
+        "categories": ["Game history", "Game culture"],
+    },
 }
 
 FIELDS = [

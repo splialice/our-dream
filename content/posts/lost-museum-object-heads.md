@@ -11,6 +11,10 @@ categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/lost-museum-object-heads.webp"
 comments: true
 lastmod: 2026-11-19T12:00:00+08:00
+series: "visual-novels"
+series_group: "Design & Production Stories"
+series_order: 2
+series_note: "Why Lost Museum gives painting spirits object heads—and refuses to reveal a human form."
 ---
 
 Most games use character designs to tell you who someone is. *Lost Museum: Echoes of the Chromageists* starts with a stranger question: what if a character's head were a sunflower, a water lily, or another object drawn from a painting?

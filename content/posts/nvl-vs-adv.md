@@ -11,6 +11,10 @@ categories: ["Game design", "Visual novel"]
 cover: "/img/covers/nvl-vs-adv.webp"
 comments: true
 lastmod: 2026-11-19T12:00:00+08:00
+series: "visual-novels"
+series_group: "Terms & Boundaries"
+series_order: 2
+series_note: "How ADV bottom text boxes and NVL full-screen text layers work, and why one game can mix both."
 ---
 
 ## Short answer

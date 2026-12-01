@@ -11,6 +11,10 @@ categories: ["Game design", "Visual novel"]
 cover: "/img/covers/visual-novel-vs-dating-sim.webp"
 comments: true
 lastmod: 2026-11-19T12:00:00+08:00
+series: "visual-novels"
+series_group: "Terms & Boundaries"
+series_order: 1
+series_note: "Where narrative presentation stops and stat-driven relationship simulation begins."
 ---
 
 ## Short answer

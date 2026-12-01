@@ -11,6 +11,10 @@ categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/schrodingers-call-three-people.webp"
 comments: true
 lastmod: 2026-11-19T12:00:00+08:00
+series: "visual-novels"
+series_group: "Design & Production Stories"
+series_order: 1
+series_note: "How a three-person team spent four years building a custom script to sync text, effects and sound in one scene."
 ---
 
 Some visual novels feel hand-built because they were. *Schrödinger's Call* was, according to producer Makotoi Hayashi, essentially made by three people over four years. The surprising part is not just the team size. It is how they worked: not by splitting tasks into neat departments, but by building one scene together, again and again.
