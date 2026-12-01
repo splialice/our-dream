@@ -11,7 +11,6 @@ categories: ["Game design"]
 cover: "/img/covers/brown-dust-2-tower-of-salvation.webp"
 comments: true
 lastmod: 2026-12-01T11:30:00+08:00
-type: "post"
 primary_keyword: "Brown Dust 2 Tower of Salvation"
 primary_question: "How does Evil Castle's Tower of Salvation roguelike mode work in Brown Dust 2?"
 answer: "Tower of Salvation is a 30-floor roguelike mode inside Brown Dust 2's Evil Castle, often compared to Slay the Spire. Across four-week seasons, players climb branching routes, draft costumes mid-run, collect artifacts, and spend Lost Silver at shops while investing Night World Obsidian into seasonal upgrades like ATK, Starting SP, and Refreshes."

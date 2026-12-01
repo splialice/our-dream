@@ -15,7 +15,6 @@ series: "visual-novels"
 series_group: "Start Here"
 series_order: 1
 series_note: "The entry point: why visual novel names a reading-centered form, and why Danganronpa, Persona and Omori sit across its borders."
-type: "post"
 primary_keyword: "what is a visual novel"
 primary_question: "What is a visual novel, and why are Danganronpa, Persona and Omori all called visual novels?"
 answer: "A visual novel is a story game built around reading: text, character art and sound carry the narrative, and choices may branch it. It names a form, not a fixed set of mechanics. That is why Danganronpa, Persona and Omori can all be called visual novels in conversation while their own store pages list them as an Adventure, an RPG and an RPG."

@@ -193,7 +193,7 @@ def promote(name, spec):
     parts = text.split("---", 2)
     fm, body = parts[1], parts[2]
 
-    fm = re.sub(r'^type:\s*"art-style"\n', "", fm, flags=re.M)
+    fm = re.sub(r'^type:\s*"(?:art-style|post)"\n', "", fm, flags=re.M)
     if not re.search(r"^draft:", fm, flags=re.M):
         fm = re.sub(r"^date:.*\n", lambda m: m.group(0) + FIELDS[0] + "\n", fm, count=1, flags=re.M)
     if not re.search(r"^author:", fm, flags=re.M):

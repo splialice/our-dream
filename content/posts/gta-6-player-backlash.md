@@ -11,7 +11,6 @@ categories: ["Game culture", "Game industry"]
 cover: "/img/covers/gta-6-player-backlash.webp"
 comments: true
 lastmod: 2026-11-25T09:00:00+08:00
-type: "post"
 primary_keyword: "GTA 6 player backlash"
 primary_question: "Why are GTA 6 players furious when critics gave it a 99?"
 answer: "Because critics reviewed a game and players played GTA 6 — and those turned out to be different things. On Metacritic's PS5 page, critics put it at 99/100 while the user score sat near 5.6/10 in the first week. The complaints are consistent: a co-lead many players find irritating, a relationship system that rewards buying flowers and doing chores, and the feeling that the one place where being decent was optional has started keeping score. Rockstar's answer is that every system serves the story of a couple on the run."

@@ -11,7 +11,6 @@ categories: ["Game design", "Game history"]
 cover: "/img/covers/brown-dust-2-cartridge-design.webp"
 comments: true
 lastmod: 2026-12-01T11:10:00+08:00
-type: "post"
 primary_keyword: "Brown Dust 2 Story Pack cartridge"
 primary_question: "What makes Brown Dust 2 feel different from a typical gacha RPG, and how do its Story Packs and grid tactics fit together?"
 answer: "Brown Dust 2 hooks players with deliberate tonal whiplash: cozy 1990s pixel-art town exploration paired with bold, full-screen 2D skill cutscenes and tight knockback-and-chain grid puzzles. Modeled after swapping physical console cartridges, its Story Packs jump freely across genres, while a four-month overhaul after the January 2023 Early Access test sped up combat and smoothed out camera transitions."

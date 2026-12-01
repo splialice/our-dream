@@ -11,7 +11,6 @@ categories: ["Game history", "Game culture"]
 cover: "/img/covers/brown-dust-to-brown-dust-2.webp"
 comments: true
 lastmod: 2026-12-01T10:20:00+08:00
-type: "post"
 primary_keyword: "Brown Dust to Brown Dust 2"
 primary_question: "How did Brown Dust evolve into Brown Dust 2, and why did GAMFS N reshape the sequel after launch?"
 answer: "Brown Dust launched in April 2017 as a grid-based tactical mobile RPG (later rebranded Brave Nine globally). In June 2023, GAMFS N and NEOWIZ released Brown Dust 2 as a 1990s JRPG-inspired sequel built around standalone Story Pack cartridges and 2D field exploration. After early pacing struggles, director Lee Jun-hee rebuilt the story structure around character attachment, preserved the original game as an offline standalone release in December 2024, and launched a standalone PC client in June 2026 after canceling a planned Steam port."

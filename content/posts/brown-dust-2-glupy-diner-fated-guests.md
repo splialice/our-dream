@@ -11,7 +11,6 @@ categories: ["Game design", "Game culture"]
 cover: "/img/covers/brown-dust-2-glupy-diner-fated-guests.webp"
 comments: true
 lastmod: 2026-12-01T11:30:00+08:00
-type: "post"
 primary_keyword: "Brown Dust 2 Glupy Diner Fated Guests"
 primary_question: "How do Glupy Diner and Fated Guests work in Brown Dust 2?"
 answer: "Glupy Diner is Brown Dust 2's idle restaurant-management and first-person visual-novel mode, introduced around its 1.5-year anniversary. Players level up the diner, collect checkout income, and meet Fated Guests unlocked by owning specific costumes. Through the in-game GluTalk messenger, you can hold up to three daily encounters to raise Affinity to level 10, earn Diamonds, and unlock touch-interactive Live2D scenes."

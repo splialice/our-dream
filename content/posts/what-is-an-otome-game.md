@@ -15,7 +15,6 @@ series: "visual-novels"
 series_group: "Terms & Boundaries"
 series_order: 4
 series_note: "From Angelique in 1994 to modern releases: why otome names perspective and audience rather than one fixed engine."
-type: "post"
 primary_keyword: "what is an otome game"
 primary_question: "What is an otome game, and how is it different from a dating sim or a visual novel?"
 answer: "An otome game is a romance game built around a female protagonist's perspective, usually with several male love interests. The first, Angelique, was released in 1994 — but nobody called it an otome game then. The name grew later, out of players and magazines, which tells you something useful about the genre: it was recognised by its audience before it was defined by its makers. Today the label is best treated as one dimension of a game — who it is for and whose romance it tells — rather than as a fixed type of engine or mechanics."
