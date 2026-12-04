@@ -130,8 +130,51 @@
     persona: { Kind: '温柔系', Sunny: '元气系', Bubbly: '明朗系', Bashful: '害羞系', Aloof: '高冷系', Curious: '好奇系', Tsundere: '傲娇系', Mischievous: '小恶魔系', Dreamy: '梦幻系', Proud: '自信系' },
     role: { sailor: '转校生', blazer: '学生会纪检', hoodie: '夜猫子主播', knit: '午后咖啡偶像', gothic: '月夜人偶少女', mage: '星光魔导师', kimono: '夏日祭典少女', knight: '王立见习骑士' },
   };
-  A.describe = function (T) {
+  const EN = {
+    hairStyle: { long: 'Long Straight', hime: 'Hime Cut', wavy: 'Long Wavy', bob: 'Fresh Bob', short: 'Pixie Short', twin: 'Twin Tails', pony: 'High Ponytail', buns: 'Twin Buns' },
+    bangs: { wispy: 'Wispy Bangs', blunt: 'Blunt Bangs', side: 'Side-Swept', curtain: 'Curtain Bangs' },
+    eyeShape: { round: 'Round Eyes', almond: 'Almond Eyes', sharp: 'Sharp Eyes', droopy: 'Gentle Droopy', sparkle: 'Starry Eyes' },
+    faceShape: { oval: 'Soft Oval', heart: 'Heart Shape', round: 'Sweet Round', slim: 'Slim Chin' },
+    expr: { smile: 'Gentle Smile', cheer: 'Bright Smile', joy: 'Joyful Laugh', shy: 'Shy Blush', cool: 'Cool & Calm', surprised: 'Curious Surprise', tsun: 'Tsundere Pout', wink: 'Playful Wink', sleepy: 'Sleepy Daze', smug: 'Confident Smirk' },
+    outfit: { sailor: 'Sailor Uniform', blazer: 'Academy Blazer', hoodie: 'Casual Hoodie', knit: 'Off-Shoulder Knit', gothic: 'Gothic Lolita', mage: 'Starlight Mage', kimono: 'Festival Kimono', knight: 'Royal Knight Armor' },
+    acc: { ribbon: 'Ribbon Bow', clips: 'Cross Hairpins', star: 'Star Clip', flower: 'Flower Pin', headband: 'Headband', catears: 'Cat Ears', beret: 'Painter Beret' },
+    bg: { dots: 'Polka Dots', stripes: 'Diagonal Stripes', stars: 'Twinkling Stars', rings: 'Soft Rings', diamonds: 'Diamond Grid', petals: 'Sakura Petals', halftone: 'Manga Halftone', confetti: 'Confetti' },
+  };
+  A.describe = function (T, lang) {
+    const isZh = lang === 'zh';
     const C = T.colors;
+    const ex = A.EXPRESSIONS[T.face.expr];
+    if (!isZh) {
+      const hairColor = C.hair.tipName ? `${C.hair.name} → ${C.hair.tipName}` : C.hair.name;
+      const eyes = C.eye2 ? `${C.eye.name} / ${C.eye2.name} (Heterochromia)` : C.eye.name;
+      const acc = [];
+      if (T.outfit.hairAcc !== 'none') acc.push(EN.acc[T.outfit.hairAcc]);
+      if (T.hair.back === 'twin') acc.push({ ribbon: 'Twin Ribbons', scrunchie: 'Scrunchies', orbs: 'Hair Orbs' }[T.hair.tie]);
+      if (T.outfit.glasses) acc.push(T.outfit.glasses === 'round' ? 'Round Glasses' : 'Half-Rim Glasses');
+      if (T.outfit.earrings) acc.push(T.outfit.earrings === 'hoop' ? 'Hoop Earrings' : 'Drop Earrings');
+      if (T.outfit.neck) acc.push(T.outfit.neck === 'choker' ? 'Velvet Choker' : 'Gem Necklace');
+      if (T.hair.ahoge) acc.push('Ahoge');
+      if (T.face.mole) acc.push('Beauty Mark');
+      return {
+        title: `${ex.persona} ${A.OUTFITS[T.outfit.type].title}`,
+        swatches: [
+          { label: 'Hair', color: A.hex(A.hsl(...C.hair.c)) },
+          { label: 'Eyes', color: A.hex(A.hsl(...C.eye.c)) },
+          { label: 'Primary', color: A.hex(A.hsl(...C.primary)) },
+          { label: 'Accent', color: A.hex(A.hsl(...C.accent)) },
+        ],
+        rows: [
+          ['hair', 'Hairstyle', `${EN.hairStyle[T.hair.style]} · ${EN.bangs[T.hair.bangs]}`],
+          ['colors', 'Hair Color', hairColor],
+          ['face', 'Eyes', `${EN.eyeShape[T.face.eye]} · ${eyes}`],
+          ['face', 'Face', EN.faceShape[T.face.shape]],
+          ['face', 'Expression', EN.expr[T.face.expr]],
+          ['outfit', 'Outfit', EN.outfit[T.outfit.type]],
+          ['outfit', 'Accessories', acc.length ? acc.join(', ') : 'None'],
+          ['colors', 'Backdrop', EN.bg[C.pattern]],
+        ],
+      };
+    }
     const hc1 = ZH.hairCol[C.hair.name] || C.hair.name;
     const hc2 = C.hair.tipName ? (ZH.hairCol[C.hair.tipName] || C.hair.tipName) : null;
     const hairColor = hc2 ? `${hc1} → ${hc2}渐变` : hc1;
@@ -146,10 +189,8 @@
     if (T.outfit.neck) acc.push(T.outfit.neck === 'choker' ? '丝绒颈环' : '宝石项链');
     if (T.hair.ahoge) acc.push('灵动呆毛');
     if (T.face.mole) acc.push('眼角泪痣');
-    const ex = A.EXPRESSIONS[T.face.expr];
     return {
       title: `${ZH.persona[ex.persona] || ex.persona} · ${ZH.role[T.outfit.type]}`,
-      subtitle: `${ex.persona} ${A.OUTFITS[T.outfit.type].title}`,
       swatches: [
         { label: '发色', color: A.hex(A.hsl(...C.hair.c)) },
         { label: '瞳色', color: A.hex(A.hsl(...C.eye.c)) },
@@ -157,14 +198,14 @@
         { label: '点缀', color: A.hex(A.hsl(...C.accent)) },
       ],
       rows: [
-        ['hair', '发型 Hairstyle', `${ZH.hairStyle[T.hair.style]} · ${ZH.bangs[T.hair.bangs]}`],
-        ['colors', '发色 Hair Color', hairColor],
-        ['face', '眼瞳 Eyes', `${ZH.eyeShape[T.face.eye]} · ${eyes}`],
-        ['face', '脸型 Face', ZH.faceShape[T.face.shape]],
-        ['face', '神态 Expression', ZH.expr[T.face.expr]],
-        ['outfit', '服饰 Outfit', ZH.outfit[T.outfit.type]],
-        ['outfit', '配饰 Accessories', acc.length ? acc.join('、') : '简约无饰'],
-        ['colors', '背景 Backdrop', ZH.bg[C.pattern]],
+        ['hair', '发型', `${ZH.hairStyle[T.hair.style]} · ${ZH.bangs[T.hair.bangs]}`],
+        ['colors', '发色', hairColor],
+        ['face', '眼瞳', `${ZH.eyeShape[T.face.eye]} · ${eyes}`],
+        ['face', '脸型', ZH.faceShape[T.face.shape]],
+        ['face', '神态', ZH.expr[T.face.expr]],
+        ['outfit', '服饰', ZH.outfit[T.outfit.type]],
+        ['outfit', '配饰', acc.length ? acc.join('、') : '简约无饰'],
+        ['colors', '背景', ZH.bg[C.pattern]],
       ],
     };
   };

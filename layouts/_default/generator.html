@@ -8,23 +8,4 @@
     style="width:100%;min-height:920px;border:0;border-radius:16px;display:block;background:transparent;"
   ></iframe>
 </section>
-<script>
-(function () {
-  var frame = document.getElementById('anime-gen-frame');
-  if (!frame) return;
-  function syncHeight() {
-    try {
-      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-      if (!doc || !doc.body) return;
-      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
-      if (h > 400) frame.style.height = (h + 16) + 'px';
-    } catch (e) {}
-  }
-  frame.addEventListener('load', function () {
-    syncHeight();
-    setTimeout(syncHeight, 300);
-  });
-  window.addEventListener('resize', syncHeight);
-})();
-</script>
 {{ end }}

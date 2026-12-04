@@ -324,10 +324,28 @@
         --pg-border: rgba(255, 255, 255, .12);
         box-shadow: none;
       }
+      /* 纯净全宽生成页：隐藏左右侧栏，主体居中展开 */
+      body.generator-page .site-aside-left,
+      body.generator-page .site-aside-right {
+        display: none !important;
+      }
+      body.generator-page .site-wrap {
+        grid-template-columns: 1fr !important;
+        max-width: 1280px !important;
+      }
     </style>
+    <script>
+      window.addEventListener('message', function (e) {
+        if (e.origin !== window.location.origin || !e.data || e.data.type !== 'acg-height') return;
+        var frame = document.getElementById('anime-gen-frame');
+        if (frame && typeof e.data.height === 'number' && e.data.height > 400) {
+          frame.style.height = (e.data.height + 16) + 'px';
+        }
+      });
+    </script>
   </head>
   
-<body{{ if .IsHome }} class="home"{{ else if .IsPage }}{{ if eq .Type "posts" }} class="single-post"{{ end }}{{ end }}>
+<body{{ if .IsHome }} class="home"{{ else if eq .Layout "generator" }} class="generator-page"{{ else if .IsPage }}{{ if eq .Type "posts" }} class="single-post"{{ end }}{{ end }}>
   {{ partial "header/header.html" . }}
   
   {{/* 顶部公告栏组件 */}}

@@ -127,6 +127,20 @@ html, body {
   background: var(--mint);
 }
 
+.lang-btn {
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  border-color: var(--line-strong);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
 /* ---------------- Main Layout ---------------- */
 .workspace {
   max-width: 1120px;

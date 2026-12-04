@@ -26,25 +26,26 @@
       </div>
       <div class="brand-text">
         <h1>
-          Anime Character Generator
-          <span class="brand-sub">纯代码原创角色扭蛋</span>
+          <span data-i18n="brandTitle">Anime Character Generator</span>
+          <span class="brand-sub" data-i18n="brandBadge">Procedural Anime SVG</span>
         </h1>
-        <p>100% Procedural SVG Illustration · 零 AI 接口 · 本地即时绘制</p>
+        <p data-i18n="brandDesc">100% Procedural SVG Illustration · Zero AI API · Instant Local Render</p>
       </div>
     </div>
     <div class="badge-group">
-      <a class="pill-badge" href="/" style="text-decoration:none;color:inherit;">← Pixel Dango</a>
-      <span class="pill-badge"><span class="dot"></span>离线可用 Offline Ready</span>
-      <span class="pill-badge">Code: MIT · Art: CC0 1.0</span>
+      <a id="back-site-link" class="pill-badge" href="/" style="text-decoration:none;color:inherit;">← Pixel Dango</a>
+      <span class="pill-badge"><span class="dot"></span><span data-i18n="offlineBadge">Offline Ready</span></span>
+      <span class="pill-badge" data-i18n="licenseBadge">Code: MIT · Art: CC0 1.0</span>
+      <button id="btn-lang" type="button" class="pill-badge lang-btn" aria-label="Switch language">中文 / EN</button>
     </div>
   </header>
 
   <main class="workspace">
     <!-- 中央/左侧角色立绘展示区 -->
-    <section class="stage-col" aria-label="角色展示区">
+    <section class="stage-col" aria-label="Character Stage">
       <div class="stage-card">
         <div class="stage-frame">
-          <div id="portrait-mount" class="portrait-mount" role="img" aria-label="生成的动漫角色立绘"></div>
+          <div id="portrait-mount" class="portrait-mount" role="img" aria-label="Generated anime character portrait"></div>
           <svg id="sparkle-burst" class="sparkle-burst" viewBox="0 0 512 512" aria-hidden="true">
             <g fill="#ffffff">
               <path d="M96 92 Q101 112 121 117 Q101 122 96 142 Q91 122 71 117 Q91 112 96 92Z" opacity="0.9"/>
@@ -60,7 +61,7 @@
             <h2 id="char-name" class="char-name">—</h2>
             <p id="char-persona" class="char-persona">—</p>
           </div>
-          <div id="swatch-bar" class="swatch-bar" aria-label="角色配色色板"></div>
+          <div id="swatch-bar" class="swatch-bar" aria-label="Character color palette"></div>
         </div>
       </div>
 
@@ -68,62 +69,62 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor"/>
         </svg>
-        <span>Generate Character · 随机生成角色</span>
+        <span data-i18n="btnGenerate">Generate Character</span>
         <span class="kbd-hint">Space</span>
       </button>
 
-      <div class="history-bar" aria-label="最近生成的角色">
-        <span class="history-label">最近生成</span>
+      <div class="history-bar" aria-label="Recent characters">
+        <span class="history-label" data-i18n="historyLabel">Recent</span>
         <div id="history-list" class="history-list"></div>
       </div>
     </section>
 
     <!-- 右侧操作与属性面板 -->
-    <section class="panel-col" aria-label="角色定制与导出面板">
+    <section class="panel-col" aria-label="Character customization and export">
       <!-- 分部位随机 -->
       <div class="card">
         <h3 class="card-title">
-          <span>部位随机 · Part Randomizer</span>
-          <span class="sub">锁定其余特征，仅换局部</span>
+          <span data-i18n="partTitle">Part Randomizer</span>
+          <span class="sub" data-i18n="partSub">Lock other traits, roll one part</span>
         </h3>
         <div class="part-grid">
           <button type="button" class="btn-part span-2" data-part="all">
             <span class="part-icon">✦</span>
             <span class="part-labels">
-              <span>Randomize All · 全部重新随机</span>
-              <small>焕新发型、五官、服饰与配色</small>
+              <span data-i18n="partAll">Randomize All</span>
+              <small data-i18n="partAllDesc">Refresh hair, face, outfit &amp; palette</small>
             </span>
           </button>
 
           <button type="button" class="btn-part" data-part="hair">
             <span class="part-icon">✂</span>
             <span class="part-labels">
-              <span>Randomize Hair</span>
-              <small>只随机发型与刘海</small>
+              <span data-i18n="partHair">Randomize Hair</span>
+              <small data-i18n="partHairDesc">Hairstyle &amp; bangs only</small>
             </span>
           </button>
 
           <button type="button" class="btn-part" data-part="outfit">
             <span class="part-icon">🎀</span>
             <span class="part-labels">
-              <span>Randomize Outfit</span>
-              <small>只随机服装与配饰</small>
+              <span data-i18n="partOutfit">Randomize Outfit</span>
+              <small data-i18n="partOutfitDesc">Clothing &amp; accessories only</small>
             </span>
           </button>
 
           <button type="button" class="btn-part" data-part="face">
             <span class="part-icon">😊</span>
             <span class="part-labels">
-              <span>Randomize Face</span>
-              <small>只随机脸型与神态</small>
+              <span data-i18n="partFace">Randomize Face</span>
+              <small data-i18n="partFaceDesc">Face shape, eyes &amp; expression</small>
             </span>
           </button>
 
           <button type="button" class="btn-part" data-part="colors">
             <span class="part-icon">🎨</span>
             <span class="part-labels">
-              <span>Randomize Colors</span>
-              <small>只改变协调配色与背景</small>
+              <span data-i18n="partColors">Randomize Colors</span>
+              <small data-i18n="partColorsDesc">Harmonized palette &amp; backdrop</small>
             </span>
           </button>
         </div>
@@ -132,8 +133,8 @@
       <!-- Seed 显示与输入 -->
       <div class="card">
         <h3 class="card-title">
-          <span>角色种子 · Character Seed</span>
-          <span class="sub">发型-五官-服饰-配色</span>
+          <span data-i18n="seedTitle">Character Seed</span>
+          <span class="sub" data-i18n="seedSub">Hair · Face · Outfit · Colors</span>
         </h3>
         <form id="seed-form" class="seed-row" autocomplete="off">
           <input
@@ -141,32 +142,33 @@
             class="seed-input"
             type="text"
             spellcheck="false"
-            placeholder="输入 Seed 或任意词语..."
+            placeholder="Enter a seed or any phrase..."
+            data-i18n-placeholder="seedPlaceholder"
             aria-label="Character Seed"
           />
-          <button type="submit" class="btn-soft">应用恢复</button>
-          <button id="btn-copy-seed" type="button" class="btn-soft">复制 Seed</button>
+          <button type="submit" class="btn-soft" data-i18n="seedApply">Apply</button>
+          <button id="btn-copy-seed" type="button" class="btn-soft" data-i18n="seedCopy">Copy Seed</button>
         </form>
-        <p class="seed-hint">相同 Seed 必定复现同一角色；也支持输入任意昵称或短语生成专属角色。</p>
+        <p class="seed-hint" data-i18n="seedHint">The same seed always reproduces the exact same character. You can also enter any nickname or phrase.</p>
       </div>
 
       <!-- 高清图片导出 -->
       <div class="card">
         <h3 class="card-title">
-          <span>无损导出 · Export Artwork</span>
-          <span class="size-toggle" role="group" aria-label="PNG 导出分辨率">
+          <span data-i18n="exportTitle">Export Artwork</span>
+          <span class="size-toggle" role="group" aria-label="PNG resolution">
             <button type="button" class="size-btn is-active" data-size="1024">1024px</button>
             <button type="button" class="size-btn" data-size="2048">2048px</button>
           </span>
         </h3>
         <div class="export-row">
           <button id="btn-dl-png" type="button" class="btn-export primary-export">
-            <span>⬇ Download PNG</span>
+            <span data-i18n="dlPng">⬇ Download PNG</span>
             <small id="png-size-label" style="opacity:0.78;font-weight:600">1024×1024</small>
           </button>
           <button id="btn-dl-svg" type="button" class="btn-export">
-            <span>⬇ Download SVG</span>
-            <small style="opacity:0.65;font-weight:600">矢量原图</small>
+            <span data-i18n="dlSvg">⬇ Download SVG</span>
+            <small style="opacity:0.65;font-weight:600" data-i18n="svgSub">Vector Source</small>
           </button>
         </div>
       </div>
@@ -174,37 +176,37 @@
       <!-- 当前角色属性展示 -->
       <div class="card">
         <h3 class="card-title">
-          <span>角色档案 · Character Profile</span>
-          <span class="sub">点击右侧 🎲 可单换该类</span>
+          <span data-i18n="profileTitle">Character Profile</span>
+          <span class="sub" data-i18n="profileSub">Click 🎲 to reroll a category</span>
         </h3>
         <ul id="attr-list" class="attr-list"></ul>
       </div>
     </section>
   </main>
 
-  <section class="card" style="max-width:1200px;margin:0 auto 1.25rem;" aria-label="关于纯代码日系角色生成">
+  <section class="card" style="max-width:1120px;margin:0 auto 1.25rem;" aria-label="About Procedural Anime SVG">
     <h3 class="card-title">
-      <span>为什么是“纯代码 + 日系画风”？</span>
-      <span class="sub">Procedural Anime SVG · 零素材 · 零 AI</span>
+      <span data-i18n="aboutTitle">Why Procedural Anime SVG?</span>
+      <span class="sub" data-i18n="aboutSub">Zero Assets · Zero AI · Instant Local Render</span>
     </h3>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;font-size:.92rem;line-height:1.7;opacity:.9;">
       <div>
-        <strong>稀缺的纯代码日系路线</strong><br />
-        市面上主流捏脸（Picrew / 捏咔）依赖画师手绘图包，AI 生图消耗显卡算力；而开源纯代码 SVG 头像库（如 DiceBear 等）大多偏欧美扁平风。本项目完全用数学贝塞尔曲线与 SVG 图层在浏览器本地即时绘制日系角色。
+        <strong data-i18n="aboutCol1Title">Pure-Code Japanese Anime Style</strong><br />
+        <span data-i18n="aboutCol1Body">Most avatar makers rely on hand-drawn PNG packs (Picrew / Neka) or GPU-heavy AI models, while open-source SVG avatar libraries (like DiceBear) focus on flat Western or geometric styles. This generator draws anime portraits directly in your browser with mathematical Bézier curves and SVG layers.</span>
       </div>
       <div>
-        <strong>轻量化与工程实用性</strong><br />
-        整套代码仅约几十 KB，无需后端即可毫秒级出图，还支持锁定五官单换服饰。你可以用它给网站用户按昵称/ID 固定生成永不重复的日系默认头像，或为独立 RPG 批量生成海量不重样的路人 NPC 立绘。
+        <strong data-i18n="aboutCol2Title">Lightweight &amp; Practical for Projects</strong><br />
+        <span data-i18n="aboutCol2Body">The entire codebase is only a few dozen KB, renders in milliseconds with zero backend cost, and supports locking traits while rolling individual parts—ideal for deterministic user avatars from nicknames/IDs or generating unique NPC portraits for indie RPGs.</span>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <div>
-      <strong>原创纯代码绘制</strong>：所有发型、五官、服饰与几何背景均由本地 SVG 路径实时生成，不调用任何 AI 接口或外部素材库。
+    <div data-i18n="footerNote1">
+      Original procedural artwork: all hairstyles, faces, outfits, and backdrops are generated locally via SVG paths with no AI API or external image assets.
     </div>
-    <div>
-      源码授权：<strong>MIT License</strong> · 生成图像声明：<strong>CC0 1.0</strong>（在法律允许范围内放弃相关权利；不消除第三方知识产权或其他法律权利）
+    <div data-i18n="footerNote2">
+      Source Code: MIT License · Generated Art: CC0 1.0 (waives own rights to the extent permitted by law; does not remove third-party IP or other legal rights)
     </div>
   </footer>
 

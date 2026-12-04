@@ -4,15 +4,155 @@
   'use strict';
   const A = window.ACG;
 
+  const I18N = {
+    en: {
+      brandTitle: 'Anime Character Generator',
+      brandBadge: 'Procedural Anime SVG',
+      brandDesc: '100% Procedural SVG Illustration · Zero AI API · Instant Local Render',
+      offlineBadge: 'Offline Ready',
+      licenseBadge: 'Code: MIT · Art: CC0 1.0',
+      langBtn: '中文',
+      btnGenerate: 'Generate Character',
+      historyLabel: 'Recent',
+      partTitle: 'Part Randomizer',
+      partSub: 'Lock other traits, roll one part',
+      partAll: 'Randomize All',
+      partAllDesc: 'Refresh hair, face, outfit & palette',
+      partHair: 'Randomize Hair',
+      partHairDesc: 'Hairstyle & bangs only',
+      partOutfit: 'Randomize Outfit',
+      partOutfitDesc: 'Clothing & accessories only',
+      partFace: 'Randomize Face',
+      partFaceDesc: 'Face shape, eyes & expression',
+      partColors: 'Randomize Colors',
+      partColorsDesc: 'Harmonized palette & backdrop',
+      seedTitle: 'Character Seed',
+      seedSub: 'Hair · Face · Outfit · Colors',
+      seedPlaceholder: 'Enter a seed or any phrase...',
+      seedApply: 'Apply',
+      seedCopy: 'Copy Seed',
+      seedHint: 'The same seed always reproduces the exact same character. You can also enter any nickname or phrase.',
+      exportTitle: 'Export Artwork',
+      dlPng: '⬇ Download PNG',
+      dlSvg: '⬇ Download SVG',
+      svgSub: 'Vector Source',
+      profileTitle: 'Character Profile',
+      profileSub: 'Click 🎲 to reroll a category',
+      rerollTitle: 'Reroll this category',
+      aboutTitle: 'Why Procedural Anime SVG?',
+      aboutSub: 'Zero Assets · Zero AI · Instant Local Render',
+      aboutCol1Title: 'Pure-Code Japanese Anime Style',
+      aboutCol1Body: 'Most avatar makers rely on hand-drawn PNG packs (Picrew / Neka) or GPU-heavy AI models, while open-source SVG avatar libraries (like DiceBear) focus on flat Western or geometric styles. This generator draws anime portraits directly in your browser with mathematical Bézier curves and SVG layers.',
+      aboutCol2Title: 'Lightweight & Practical for Projects',
+      aboutCol2Body: 'The entire codebase is only a few dozen KB, renders in milliseconds with zero backend cost, and supports locking traits while rolling individual parts—ideal for deterministic user avatars from nicknames/IDs or generating unique NPC portraits for indie RPGs.',
+      footerNote1: 'Original procedural artwork: all hairstyles, faces, outfits, and backdrops are generated locally via SVG paths with no AI API or external image assets.',
+      footerNote2: 'Source Code: MIT License · Generated Art: CC0 1.0 (waives own rights to the extent permitted by law; does not remove third-party IP or other legal rights)',
+      toastSvg: 'Downloaded vector SVG file',
+      toastPngFail: 'PNG export failed, please try again',
+      toastPngOk: (s) => `Exported ${s}×${s} HD PNG`,
+      toastRenderErr: 'Error rendering image',
+      toastCopied: (seed) => `Copied seed: ${seed}`,
+      toastCurrent: (seed) => `Current seed: ${seed}`,
+      toastApplied: 'Character restored from seed',
+    },
+    zh: {
+      brandTitle: '纯代码动漫角色生成器',
+      brandBadge: '原创角色扭蛋',
+      brandDesc: '100% 浏览器本地纯代码 SVG 绘制 · 零 AI 接口 · 即时出图',
+      offlineBadge: '离线可用',
+      licenseBadge: '源码 MIT · 图像 CC0 1.0',
+      langBtn: 'EN',
+      btnGenerate: '随机生成角色',
+      historyLabel: '最近生成',
+      partTitle: '部位随机',
+      partSub: '锁定其余特征，仅换局部',
+      partAll: '全部重新随机',
+      partAllDesc: '焕新发型、五官、服饰与配色',
+      partHair: '随机发型',
+      partHairDesc: '只随机发型与刘海',
+      partOutfit: '随机服饰',
+      partOutfitDesc: '只随机服装与配饰',
+      partFace: '随机五官',
+      partFaceDesc: '只随机脸型与神态',
+      partColors: '随机配色',
+      partColorsDesc: '只改变协调配色与背景',
+      seedTitle: '角色种子',
+      seedSub: '发型 · 五官 · 服饰 · 配色',
+      seedPlaceholder: '输入 Seed 或任意词语...',
+      seedApply: '应用恢复',
+      seedCopy: '复制 Seed',
+      seedHint: '相同 Seed 必定复现同一角色；也支持输入任意昵称或短语生成专属角色。',
+      exportTitle: '无损导出',
+      dlPng: '⬇ 下载 PNG',
+      dlSvg: '⬇ 下载 SVG',
+      svgSub: '矢量原图',
+      profileTitle: '角色档案',
+      profileSub: '点击右侧 🎲 可单换该类',
+      rerollTitle: '单独随机此部位',
+      aboutTitle: '为什么是“纯代码 + 日系画风”？',
+      aboutSub: '零素材 · 零 AI · 本地即时渲染',
+      aboutCol1Title: '稀缺的纯代码日系路线',
+      aboutCol1Body: '市面上主流捏脸（Picrew / 捏咔）依赖画师手绘图包，AI 生图消耗显卡算力；而开源纯代码 SVG 头像库（如 DiceBear 等）大多偏欧美扁平风。本项目完全用数学贝塞尔曲线与 SVG 图层在浏览器本地即时绘制日系角色。',
+      aboutCol2Title: '轻量化与工程实用性',
+      aboutCol2Body: '整套代码仅约几十 KB，无需后端即可毫秒级出图，还支持锁定五官单换服饰。你可以用它给网站用户按昵称/ID 固定生成永不重复的日系默认头像，或为独立 RPG 批量生成海量不重样的路人 NPC 立绘。',
+      footerNote1: '原创纯代码绘制：所有发型、五官、服饰与几何背景均由本地 SVG 路径实时生成，不调用任何 AI 接口或外部素材库。',
+      footerNote2: '源码授权：MIT License · 生成图像声明：CC0 1.0（在法律允许范围内放弃相关权利；不消除第三方知识产权或其他法律权利）',
+      toastSvg: '已下载矢量 SVG 文件',
+      toastPngFail: 'PNG 导出失败，请重试',
+      toastPngOk: (s) => `已导出 ${s}×${s} 高清 PNG`,
+      toastRenderErr: '渲染图像时出错',
+      toastCopied: (seed) => `已复制 Seed：${seed}`,
+      toastCurrent: (seed) => `当前 Seed：${seed}`,
+      toastApplied: '已按 Seed 恢复角色',
+    },
+  };
+
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem('acg_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    return navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  }
+
   const state = {
     segs: null,
     traits: null,
     svg: '',
     pngSize: 1024,
+    lang: detectLang(),
     history: [], // [{ seed, name, thumbSvg }]
   };
 
   const $ = (id) => document.getElementById(id);
+  const t = (key) => I18N[state.lang][key];
+
+  function notifyHeight() {
+    if (window.self === window.top) return;
+    try {
+      const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      window.parent.postMessage({ type: 'acg-height', height: h }, window.location.origin);
+    } catch (_) {}
+  }
+
+  function applyLang(lang) {
+    state.lang = lang === 'zh' ? 'zh' : 'en';
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    try { localStorage.setItem('acg_lang', state.lang); } catch (_) {}
+    const dict = I18N[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    const langBtn = $('btn-lang');
+    if (langBtn) langBtn.textContent = dict.langBtn;
+    if (state.traits) renderAttributes(state.traits);
+    setTimeout(notifyHeight, 60);
+  }
 
   function randomAllSegs() {
     return {
@@ -75,9 +215,9 @@
   }
 
   function renderAttributes(traits) {
-    const info = A.describe(traits);
+    const info = A.describe(traits, state.lang);
     $('char-name').textContent = traits.name;
-    $('char-persona').textContent = `${info.title} · ${info.subtitle}`;
+    $('char-persona').textContent = info.title;
 
     const swatchWrap = $('swatch-bar');
     swatchWrap.innerHTML = info.swatches
@@ -92,7 +232,7 @@
       li.innerHTML =
         `<span class="attr-key">${label}</span>` +
         `<span class="attr-val-wrap"><span class="attr-val">${val}</span>` +
-        `<button type="button" class="attr-reroll" title="单独随机此部位" aria-label="Reroll ${cat}">🎲</button></span>`;
+        `<button type="button" class="attr-reroll" title="${t('rerollTitle')}" aria-label="Reroll ${cat}">🎲</button></span>`;
       li.querySelector('.attr-reroll').addEventListener('click', () => randomizeCategory(cat));
       list.appendChild(li);
     }
@@ -157,7 +297,7 @@
     });
     const url = URL.createObjectURL(blob);
     triggerDownload(url, `${fileBaseName()}.svg`, true);
-    showToast('已下载矢量 SVG 文件');
+    showToast(t('toastSvg'));
   }
 
   function downloadPNG() {
@@ -178,17 +318,17 @@
       URL.revokeObjectURL(svgUrl);
       canvas.toBlob((pngBlob) => {
         if (!pngBlob) {
-          showToast('PNG 导出失败，请重试');
+          showToast(t('toastPngFail'));
           return;
         }
         const pngUrl = URL.createObjectURL(pngBlob);
         triggerDownload(pngUrl, `${fileBaseName()}-${size}px.png`, true);
-        showToast(`已导出 ${size}×${size} 高清 PNG`);
+        showToast(t('toastPngOk')(size));
       }, 'image/png');
     };
     img.onerror = function () {
       URL.revokeObjectURL(svgUrl);
-      showToast('渲染图像时出错');
+      showToast(t('toastRenderErr'));
     };
     img.src = svgUrl;
   }
@@ -204,13 +344,23 @@
         inp.select();
         document.execCommand('copy');
       }
-      showToast(`已复制 Seed：${seed}`);
+      showToast(t('toastCopied')(seed));
     } catch (_) {
-      showToast(`当前 Seed：${seed}`);
+      showToast(t('toastCurrent')(seed));
     }
   }
 
   function init() {
+    if (window.self !== window.top) {
+      const backLink = $('back-site-link');
+      if (backLink) backLink.style.display = 'none';
+    }
+
+    const langBtn = $('btn-lang');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => applyLang(state.lang === 'zh' ? 'en' : 'zh'));
+    }
+
     $('btn-generate').addEventListener('click', randomizeAll);
 
     document.querySelectorAll('[data-part]').forEach((btn) => {
@@ -226,7 +376,7 @@
       const val = $('seed-input').value.trim();
       if (!val) return randomizeAll();
       applySeed(val, { animate: true });
-      showToast(`已按 Seed 恢复角色`);
+      showToast(t('toastApplied'));
     });
 
     $('btn-copy-seed').addEventListener('click', copySeed);
@@ -251,13 +401,19 @@
       }
     });
 
+    applyLang(state.lang);
+
     // Initial seed from URL hash if present, else generate fresh
     const initialHash = (location.hash || '').replace(/^#/, '').trim();
     if (initialHash) applySeed(initialHash, { animate: false });
     else randomizeAll();
 
+    window.addEventListener('resize', notifyHeight);
+    setTimeout(notifyHeight, 120);
+    setTimeout(notifyHeight, 500);
+
     // Expose tiny test/inspection handle for verification
-    window.ACGApp = { state, applySeed, randomizeAll, randomizeCategory, downloadPNG, downloadSVG };
+    window.ACGApp = { state, applySeed, applyLang, randomizeAll, randomizeCategory, downloadPNG, downloadSVG };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

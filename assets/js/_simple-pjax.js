@@ -248,16 +248,24 @@
                        currentPath === '/index.html' ||
                        currentPath.startsWith('/page/');
     const isPostPage = currentPath.startsWith('/posts/');
+    const isGeneratorPage = currentPath === '/generator/' || currentPath === '/generator';
     
     // 移除所有可能的body class
-    document.body.classList.remove('home', 'single-post');
+    document.body.classList.remove('home', 'single-post', 'generator-page');
     
     // 添加正确的class
     if (isHomePage) {
       document.body.classList.add('home');
     } else if (isPostPage) {
       document.body.classList.add('single-post');
+    } else if (isGeneratorPage) {
+      document.body.classList.add('generator-page');
     }
+
+    // 切换页面后确保导航下拉菜单关闭
+    document.querySelectorAll('.nav-item-dropdown.open, .nav-item-subdropdown.open').forEach(function(el) {
+      el.classList.remove('open');
+    });
     
     // 延迟初始化评论系统，确保DOM完全更新
     setTimeout(() => {

@@ -53,4 +53,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       }
     });
+
+    // 点击下拉菜单中的实际跳转链接后立即收起菜单，避免 PJAX 切换时菜单遮挡内容
+    document.querySelectorAll('.nav-dropdown-link:not(.has-children)').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('.nav-item-dropdown.open, .nav-item-subdropdown.open').forEach(function(el){
+          el.classList.remove('open');
+        });
+      });
+    });
   });
