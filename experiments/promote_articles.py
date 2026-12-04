@@ -187,6 +187,18 @@ SPECS = {
         "tags": ["Aokana", "Visual novel", "Romance games", "sprite"],
         "categories": ["Visual novel", "Game culture"],
     },
+    "capsule-lover.md": {
+        "description": "Capsule Lover is a 2026 slice-of-life visual novel about a burnt-out capsule-hotel slacker and the loud girl who crashes into his quiet routine. Late-night talks, blind boxes, and believable everyday romance.",
+        "summary": "A capsule hotel, a low-energy slacker, and a girl who is impossible to ignore.",
+        "tags": ["Capsule Lover", "Visual novel", "Slice of life", "Indie games"],
+        "categories": ["Visual novel", "Game culture"],
+    },
+    "love-delivery-visual-novel.md": {
+        "description": "Why Love Delivery holds 96% positive reviews on Steam: starting as a broke shut-in comedy with a weekly planner before turning into a tender, healing romance.",
+        "summary": "Starts like a broke-shut-in meme dating sim, ends like a warm hand pulling you off rock bottom.",
+        "tags": ["Love Delivery", "Visual novel", "Romance games", "Indie games"],
+        "categories": ["Visual novel", "Game culture"],
+    },
 }
 
 FIELDS = [
