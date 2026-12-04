@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anime Character Generator · 纯代码动漫角色生成器</title>
+  <meta name="description" content="100% 浏览器本地纯代码 SVG 绘制的日系原创动漫女性角色生成器，零 AI API、零外部图库、支持 Seed 复现与高清 PNG/SVG 导出。" />
+  <link rel="canonical" href="https://pixeldango.com/tools/anime-generator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anime Character Generator · 纯代码动漫角色生成器" />
+  <meta property="og:description" content="100% 浏览器本地纯代码 SVG 绘制的日系原创动漫女性角色生成器，零 AI API、零外部图库、支持 Seed 复现与高清 PNG/SVG 导出。" />
+  <meta property="og:url" content="https://pixeldango.com/tools/anime-generator/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Anime Character Generator · 纯代码动漫角色生成器" />
+  <meta name="twitter:description" content="100% 浏览器本地纯代码 SVG 绘制的日系原创动漫女性角色生成器，零 AI API、零外部图库、支持 Seed 复现与高清 PNG/SVG 导出。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff6b9a'/%3E%3Cpath d='M32 12 Q36 28 52 32 Q36 36 32 52 Q28 36 12 32 Q28 28 32 12Z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.5C13.1 8.4 15.6 10.9 21.5 12C15.6 13.1 13.1 15.6 12 21.5C10.9 15.6 8.4 13.1 2.5 12C8.4 10.9 10.9 8.4 12 2.5Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>
+          Anime Character Generator
+          <span class="brand-sub">纯代码原创角色扭蛋</span>
+        </h1>
+        <p>100% Procedural SVG Illustration · 零 AI 接口 · 本地即时绘制</p>
+      </div>
+    </div>
+    <div class="badge-group">
+      <span class="pill-badge"><span class="dot"></span>离线可用 Offline Ready</span>
+      <span class="pill-badge">Code: MIT · Art: CC0 1.0</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 中央/左侧角色立绘展示区 -->
+    <section class="stage-col" aria-label="角色展示区">
+      <div class="stage-card">
+        <div class="stage-frame">
+          <div id="portrait-mount" class="portrait-mount" role="img" aria-label="生成的动漫角色立绘"></div>
+          <svg id="sparkle-burst" class="sparkle-burst" viewBox="0 0 512 512" aria-hidden="true">
+            <g fill="#ffffff">
+              <path d="M96 92 Q101 112 121 117 Q101 122 96 142 Q91 122 71 117 Q91 112 96 92Z" opacity="0.9"/>
+              <path d="M420 88 Q424 104 440 108 Q424 112 420 128 Q416 112 400 108 Q416 104 420 88Z" opacity="0.85"/>
+              <path d="M78 398 Q82 412 96 416 Q82 420 78 434 Q74 420 60 416 Q74 412 78 398Z" opacity="0.8"/>
+              <path d="M434 382 Q439 400 457 405 Q439 410 434 428 Q429 410 411 405 Q429 400 434 382Z" opacity="0.9"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="char-header">
+          <div>
+            <h2 id="char-name" class="char-name">—</h2>
+            <p id="char-persona" class="char-persona">—</p>
+          </div>
+          <div id="swatch-bar" class="swatch-bar" aria-label="角色配色色板"></div>
+        </div>
+      </div>
+
+      <button id="btn-generate" type="button" class="btn-generate">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor"/>
+        </svg>
+        <span>Generate Character · 随机生成角色</span>
+        <span class="kbd-hint">Space</span>
+      </button>
+
+      <div class="history-bar" aria-label="最近生成的角色">
+        <span class="history-label">最近生成</span>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- 右侧操作与属性面板 -->
+    <section class="panel-col" aria-label="角色定制与导出面板">
+      <!-- 分部位随机 -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>部位随机 · Part Randomizer</span>
+          <span class="sub">锁定其余特征，仅换局部</span>
+        </h3>
+        <div class="part-grid">
+          <button type="button" class="btn-part span-2" data-part="all">
+            <span class="part-icon">✦</span>
+            <span class="part-labels">
+              <span>Randomize All · 全部重新随机</span>
+              <small>焕新发型、五官、服饰与配色</small>
+            </span>
+          </button>
+
+          <button type="button" class="btn-part" data-part="hair">
+            <span class="part-icon">✂</span>
+            <span class="part-labels">
+              <span>Randomize Hair</span>
+              <small>只随机发型与刘海</small>
+            </span>
+          </button>
+
+          <button type="button" class="btn-part" data-part="outfit">
+            <span class="part-icon">🎀</span>
+            <span class="part-labels">
+              <span>Randomize Outfit</span>
+              <small>只随机服装与配饰</small>
+            </span>
+          </button>
+
+          <button type="button" class="btn-part" data-part="face">
+            <span class="part-icon">😊</span>
+            <span class="part-labels">
+              <span>Randomize Face</span>
+              <small>只随机脸型与神态</small>
+            </span>
+          </button>
+
+          <button type="button" class="btn-part" data-part="colors">
+            <span class="part-icon">🎨</span>
+            <span class="part-labels">
+              <span>Randomize Colors</span>
+              <small>只改变协调配色与背景</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seed 显示与输入 -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>角色种子 · Character Seed</span>
+          <span class="sub">发型-五官-服饰-配色</span>
+        </h3>
+        <form id="seed-form" class="seed-row" autocomplete="off">
+          <input
+            id="seed-input"
+            class="seed-input"
+            type="text"
+            spellcheck="false"
+            placeholder="输入 Seed 或任意词语..."
+            aria-label="Character Seed"
+          />
+          <button type="submit" class="btn-soft">应用恢复</button>
+          <button id="btn-copy-seed" type="button" class="btn-soft">复制 Seed</button>
+        </form>
+        <p class="seed-hint">相同 Seed 必定复现同一角色；也支持输入任意昵称或短语生成专属角色。</p>
+      </div>
+
+      <!-- 高清图片导出 -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>无损导出 · Export Artwork</span>
+          <span class="size-toggle" role="group" aria-label="PNG 导出分辨率">
+            <button type="button" class="size-btn is-active" data-size="1024">1024px</button>
+            <button type="button" class="size-btn" data-size="2048">2048px</button>
+          </span>
+        </h3>
+        <div class="export-row">
+          <button id="btn-dl-png" type="button" class="btn-export primary-export">
+            <span>⬇ Download PNG</span>
+            <small id="png-size-label" style="opacity:0.78;font-weight:600">1024×1024</small>
+          </button>
+          <button id="btn-dl-svg" type="button" class="btn-export">
+            <span>⬇ Download SVG</span>
+            <small style="opacity:0.65;font-weight:600">矢量原图</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 当前角色属性展示 -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>角色档案 · Character Profile</span>
+          <span class="sub">点击右侧 🎲 可单换该类</span>
+        </h3>
+        <ul id="attr-list" class="attr-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>原创纯代码绘制</strong>：所有发型、五官、服饰与几何背景均由本地 SVG 路径实时生成，不调用任何 AI 接口或外部素材库。
+    </div>
+    <div>
+      源码授权：<strong>MIT License</strong> · 生成图像声明：<strong>CC0 1.0</strong>（在法律允许范围内放弃相关权利；不消除第三方知识产权或其他法律权利）
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/draw-face.js"></script>
+  <script src="js/draw-hair.js"></script>
+  <script src="js/draw-outfit.js"></script>
+  <script src="js/draw-extras.js"></script>
+  <script src="js/traits.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
