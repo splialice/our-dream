@@ -42,69 +42,68 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
 
 # ===== 菜单配置 =====
 [menu]
-  # 主导航菜单配置
+  # 精简主导航（2026-12-04）：4 个一级入口按类别聚合，兼顾桌面与手机端体验
   [[menu.main]]
     name = "Home"
     url = "/"
     weight = 1
     [menu.main.params]
-      icon = "/img/icons/shouye.svg"         # 菜单图标路径
+      icon = "/img/icons/shouye.svg"
 
-  # 问题合集页（按问题找答案）
   [[menu.main]]
-    name = "Answers"
-    url = "/questions/"
-    weight = 2
-    [menu.main.params]
-      icon = "/img/icons/shuju.svg"
-
-  # 统计菜单（一级菜单，包含二级菜单）
-  [[menu.main]]
-    name = "Stats"
+    name = "Browse"
     url = "#"
     weight = 2
-    identifier = "statistics"         # 用于二级菜单的父级标识
-    [menu.main.params]
-      icon = "/img/icons/tongji.svg"
-
-  # 归档（二级菜单，属于"统计"菜单）
-  [[menu.main]]
-    name = "Archive"
-    url = "/posts/"
-    weight = 1
-    parent = "statistics"             # 指定父级菜单为"统计"
-    [menu.main.params]
-      icon = "/img/icons/blog.svg"
-
-  # 分类（一级菜单：作为浏览文章的主入口，不再藏在 Stats 下拉里）
-  [[menu.main]]
-    name = "Categories"
-    url = "/categories/"
-    weight = 3
+    identifier = "browse"
     [menu.main.params]
       icon = "/img/icons/fenlei.svg"
 
-  # 标签（二级菜单，属于"统计"菜单）
+  [[menu.main]]
+    name = "Categories"
+    url = "/categories/"
+    weight = 1
+    parent = "browse"
+    [menu.main.params]
+      icon = "/img/icons/fenlei.svg"
+
+  [[menu.main]]
+    name = "Series"
+    url = "/series/"
+    weight = 2
+    parent = "browse"
+    [menu.main.params]
+      icon = "/img/icons/tongji.svg"
+
+  [[menu.main]]
+    name = "Answers"
+    url = "/questions/"
+    weight = 3
+    parent = "browse"
+    [menu.main.params]
+      icon = "/img/icons/shuju.svg"
+
+  [[menu.main]]
+    name = "Archive"
+    url = "/posts/"
+    weight = 4
+    parent = "browse"
+    [menu.main.params]
+      icon = "/img/icons/blog.svg"
+
   [[menu.main]]
     name = "Tags"
     url = "/tags/"
-    weight = 3
-    parent = "statistics"             # 指定父级菜单为"统计"
+    weight = 5
+    parent = "browse"
     [menu.main.params]
       icon = "/img/icons/biaoqian.svg"
-  
-  # 2026-11-19：删掉 Data（/data/）二级菜单。页面 render: never 且为主题示例数据，
-  # 线上一直是 404，保留菜单只会制造死链。
 
-  # 网友菜单（2026-11-19：原为带 Links / Circle 两个子项的下拉。Circle 指向
-  # /friends-circle/，页面 render: never，线上 404；删掉死链后只剩 Links 一项，
-  # 直接把一级菜单指向 /links/，不再需要下拉层。）
   [[menu.main]]
-    name = "Friends"
-    url = "/links/"
-    weight = 4
+    name = "Generator"
+    url = "/generator/"
+    weight = 3
     [menu.main.params]
-      icon = "/img/icons/youlian.svg"   # 网友菜单图标路径（如果不存在会使用默认图标）
+      icon = "/img/icons/zhuangbei.svg"
 
   # 生活菜单（一级菜单，包含二级菜单）
 #   [[menu.main]]
@@ -179,23 +178,10 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
 #       icon = "/img/icons/xiaoshuo.svg"
 
   [[menu.main]]
-    name = "Generator"
-    url = "/tools/anime-generator/"
-    weight = 5
-    [menu.main.params]
-      icon = "/img/icons/zhuangbei.svg"
-
-  [[menu.main]]
-    name = "Guestbook"
-    url = "/message/"
-    weight = 6
-    [menu.main.params]
-      icon = "/img/icons/liuyan.svg"
-
-  [[menu.main]]
     name = "About"
+    url = "#"
     identifier = "about"
-    weight = 7
+    weight = 4
     [menu.main.params]
       icon = "/img/icons/guanyu.svg"
 
@@ -206,6 +192,22 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
     parent = "about"
     [menu.main.params]
       icon = "/img/icons/guanyu.svg"
+
+  [[menu.main]]
+    name = "Friends"
+    url = "/links/"
+    weight = 2
+    parent = "about"
+    [menu.main.params]
+      icon = "/img/icons/youlian.svg"
+
+  [[menu.main]]
+    name = "Guestbook"
+    url = "/message/"
+    weight = 3
+    parent = "about"
+    [menu.main.params]
+      icon = "/img/icons/liuyan.svg"
 
   # 2026-11-10：Supporters 菜单已移除。目标页 content/supporters.md 设为 render: never，
   # 且 data/supporters.yaml 是主题自带的虚构名单（¥3680 / 15 人），保留菜单只会产生死链。
