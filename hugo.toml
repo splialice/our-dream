@@ -179,16 +179,23 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
 #       icon = "/img/icons/xiaoshuo.svg"
 
   [[menu.main]]
+    name = "Generator"
+    url = "/tools/anime-generator/"
+    weight = 5
+    [menu.main.params]
+      icon = "/img/icons/zhuangbei.svg"
+
+  [[menu.main]]
     name = "Guestbook"
     url = "/message/"
-    weight = 5
+    weight = 6
     [menu.main.params]
       icon = "/img/icons/liuyan.svg"
 
   [[menu.main]]
     name = "About"
     identifier = "about"
-    weight = 6
+    weight = 7
     [menu.main.params]
       icon = "/img/icons/guanyu.svg"
 
