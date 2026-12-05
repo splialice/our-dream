@@ -9,7 +9,7 @@ description: "How Pixel Dango's pure-code SVG anime character generator works un
 summary: "Twelve static files, 145 KB uncompressed, no PNG packs and no AI API. How we built a deterministic SVG anime portrait generator and fixed the bugs that showed up after embedding it."
 tags: ["character design", "build log", "indie development"]
 categories: ["Site building"]
-cover: "/img/covers/default.svg"
+cover: "/img/covers/pure-code-anime-generator.svg"
 comments: true
 ---
 

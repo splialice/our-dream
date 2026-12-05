@@ -338,8 +338,9 @@
       window.addEventListener('message', function (e) {
         if (e.origin !== window.location.origin || !e.data || e.data.type !== 'acg-height') return;
         var frame = document.getElementById('anime-gen-frame');
-        if (frame && typeof e.data.height === 'number' && e.data.height > 400) {
-          frame.style.height = (e.data.height + 16) + 'px';
+        if (frame && typeof e.data.height === 'number' && e.data.height > 400 && e.data.height < 6000) {
+          var nextH = Math.ceil(e.data.height) + 'px';
+          if (frame.style.height !== nextH) frame.style.height = nextH;
         }
       });
     </script>

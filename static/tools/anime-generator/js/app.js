@@ -133,11 +133,19 @@
   const $ = (id) => document.getElementById(id);
   const t = (key) => I18N[state.lang][key];
 
+  let lastSentHeight = 0;
+  let lastWidth = window.innerWidth;
   function notifyHeight() {
     if (window.self === window.top) return;
     try {
-      const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      window.parent.postMessage({ type: 'acg-height', height: h }, window.location.origin);
+      const footer = document.querySelector('.footer');
+      const h = footer
+        ? Math.ceil(footer.getBoundingClientRect().bottom)
+        : Math.ceil(document.body.getBoundingClientRect().height);
+      if (h > 400 && Math.abs(h - lastSentHeight) > 2) {
+        lastSentHeight = h;
+        window.parent.postMessage({ type: 'acg-height', height: h }, window.location.origin);
+      }
     } catch (_) {}
   }
 
@@ -378,6 +386,7 @@
 
   function init() {
     if (window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
       const backLink = $('back-site-link');
       if (backLink) backLink.style.display = 'none';
     }
@@ -434,9 +443,14 @@
     if (initialHash) applySeed(initialHash, { animate: false });
     else randomizeAll();
 
-    window.addEventListener('resize', notifyHeight);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        notifyHeight();
+      }
+    });
     setTimeout(notifyHeight, 120);
-    setTimeout(notifyHeight, 500);
+    setTimeout(notifyHeight, 450);
 
     // Expose tiny test/inspection handle for verification
     window.ACGApp = { state, applySeed, applyLang, randomizeAll, randomizeCategory, downloadPNG, downloadSVG };

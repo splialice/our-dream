@@ -44,6 +44,12 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+html.is-embedded,
+html.is-embedded body {
+  height: auto;
+  min-height: 0;
+}
+
 /* ---------------- Header ---------------- */
 .topbar {
   max-width: 1120px;
