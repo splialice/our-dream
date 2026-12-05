@@ -39,12 +39,14 @@
       profileTitle: 'Character Profile',
       profileSub: 'Click 🎲 to reroll a category',
       rerollTitle: 'Reroll this category',
-      aboutTitle: 'Why Procedural Anime SVG?',
-      aboutSub: 'Zero Assets · Zero AI · Instant Local Render',
-      aboutCol1Title: 'Pure-Code Japanese Anime Style',
-      aboutCol1Body: 'Most avatar makers rely on hand-drawn PNG packs (Picrew / Neka) or GPU-heavy AI models, while open-source SVG avatar libraries (like DiceBear) focus on flat Western or geometric styles. This generator draws anime portraits directly in your browser with mathematical Bézier curves and SVG layers.',
-      aboutCol2Title: 'Lightweight & Practical for Projects',
-      aboutCol2Body: 'The entire codebase is only a few dozen KB, renders in milliseconds with zero backend cost, and supports locking traits while rolling individual parts—ideal for deterministic user avatars from nicknames/IDs or generating unique NPC portraits for indie RPGs.',
+      feat1Title: 'No Login · Free Forever',
+      feat1Desc: 'No account, no credits, no watermark. Roll as many original anime portraits as you want.',
+      feat2Title: 'Instant Local Render',
+      feat2Desc: '100% browser-rendered vector SVG with zero server queue. Responds in milliseconds, even offline.',
+      feat3Title: 'Rich Variety · Part Lock',
+      feat3Desc: 'Mix hairstyles, faces, outfits, accessories & harmonized palettes, or reroll a single part.',
+      feat4Title: 'HD Export · CC0 Art',
+      feat4Desc: 'Download lossless SVG or up to 2048px PNG anytime. Generated images are CC0 1.0.',
       footerNote1: 'Original procedural artwork: all hairstyles, faces, outfits, and backdrops are generated locally via SVG paths with no AI API or external image assets.',
       footerNote2: 'Source Code: MIT License · Generated Art: CC0 1.0 (waives own rights to the extent permitted by law; does not remove third-party IP or other legal rights)',
       toastSvg: 'Downloaded vector SVG file',
@@ -89,12 +91,14 @@
       profileTitle: '角色档案',
       profileSub: '点击右侧 🎲 可单换该类',
       rerollTitle: '单独随机此部位',
-      aboutTitle: '为什么是“纯代码 + 日系画风”？',
-      aboutSub: '零素材 · 零 AI · 本地即时渲染',
-      aboutCol1Title: '稀缺的纯代码日系路线',
-      aboutCol1Body: '市面上主流捏脸（Picrew / 捏咔）依赖画师手绘图包，AI 生图消耗显卡算力；而开源纯代码 SVG 头像库（如 DiceBear 等）大多偏欧美扁平风。本项目完全用数学贝塞尔曲线与 SVG 图层在浏览器本地即时绘制日系角色。',
-      aboutCol2Title: '轻量化与工程实用性',
-      aboutCol2Body: '整套代码仅约几十 KB，无需后端即可毫秒级出图，还支持锁定五官单换服饰。你可以用它给网站用户按昵称/ID 固定生成永不重复的日系默认头像，或为独立 RPG 批量生成海量不重样的路人 NPC 立绘。',
+      feat1Title: '免登录 · 永久免费',
+      feat1Desc: '无需注册账号、无次数限制、无水印，随时无限次生成原创日系角色立绘。',
+      feat2Title: '毫秒出图 · 本地渲染',
+      feat2Desc: '100% 浏览器本地实时绘制矢量 SVG，不排队不卡顿，断网离线同样可用。',
+      feat3Title: '海量组合 · 部位锁定',
+      feat3Desc: '多种发型、表情、服饰、配饰与协调配色自由搭配，支持锁定其余部位单独重摇。',
+      feat4Title: '高清导出 · 可商用',
+      feat4Desc: '支持无损矢量 SVG 与 2048px 高清 PNG 一键下载，生成图像采用 CC0 1.0 声明。',
       footerNote1: '原创纯代码绘制：所有发型、五官、服饰与几何背景均由本地 SVG 路径实时生成，不调用任何 AI 接口或外部素材库。',
       footerNote2: '源码授权：MIT License · 生成图像声明：CC0 1.0（在法律允许范围内放弃相关权利；不消除第三方知识产权或其他法律权利）',
       toastSvg: '已下载矢量 SVG 文件',
@@ -112,7 +116,7 @@
       const saved = localStorage.getItem('acg_lang');
       if (saved === 'zh' || saved === 'en') return saved;
     } catch (_) {}
-    return navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    return 'en';
   }
 
   const state = {
@@ -177,41 +181,59 @@
     toastTimer = setTimeout(() => el.classList.remove('is-visible'), 1900);
   }
 
+  let popRaf = 0;
   function triggerPop() {
     const mount = $('portrait-mount');
     const burst = $('sparkle-burst');
     mount.classList.remove('is-popping');
     burst.classList.remove('is-active');
-    void mount.offsetWidth;
-    mount.classList.add('is-popping');
-    burst.classList.add('is-active');
+    cancelAnimationFrame(popRaf);
+    popRaf = requestAnimationFrame(() => {
+      mount.classList.add('is-popping');
+      burst.classList.add('is-active');
+    });
   }
 
-  function pushHistory(traits) {
+  function updateHistoryCurrent(currentSeed) {
+    const wrap = $('history-list');
+    if (!wrap) return;
+    wrap.querySelectorAll('.history-item').forEach((btn) => {
+      btn.classList.toggle('is-current', btn.dataset.seed === currentSeed);
+    });
+  }
+
+  function pushHistory(traits, svgStr) {
+    const wrap = $('history-list');
+    if (!wrap) return;
     const existingIdx = state.history.findIndex((h) => h.seed === traits.seed);
     if (existingIdx !== -1) {
-      renderHistory();
+      updateHistoryCurrent(traits.seed);
       return;
     }
-    const thumbSvg = A.render(traits, { prefix: 'h' + (Date.now() % 100000) + '_', size: 96 });
-    state.history.unshift({ seed: traits.seed, name: traits.name, thumbSvg });
-    if (state.history.length > 10) state.history.pop();
-    renderHistory();
-  }
+    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const thumbUrl = URL.createObjectURL(blob);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'history-item is-current';
+    btn.dataset.seed = traits.seed;
+    btn.title = `${traits.name} (${traits.seed})`;
+    btn.setAttribute('aria-label', `Restore ${traits.name}`);
+    const img = document.createElement('img');
+    img.src = thumbUrl;
+    img.alt = traits.name;
+    img.decoding = 'async';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => applySeed(traits.seed, { animate: true }));
 
-  function renderHistory() {
-    const wrap = $('history-list');
-    wrap.innerHTML = '';
-    state.history.forEach((item) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'history-item' + (state.traits && item.seed === state.traits.seed ? ' is-current' : '');
-      btn.title = `${item.name} (${item.seed})`;
-      btn.setAttribute('aria-label', `Restore ${item.name}`);
-      btn.innerHTML = item.thumbSvg;
-      btn.addEventListener('click', () => applySeed(item.seed, { animate: true }));
-      wrap.appendChild(btn);
-    });
+    state.history.unshift({ seed: traits.seed, name: traits.name, thumbUrl, btn });
+    wrap.prepend(btn);
+
+    if (state.history.length > 10) {
+      const removed = state.history.pop();
+      if (removed.btn && removed.btn.parentNode) removed.btn.remove();
+      if (removed.thumbUrl) URL.revokeObjectURL(removed.thumbUrl);
+    }
+    updateHistoryCurrent(traits.seed);
   }
 
   function renderAttributes(traits) {
@@ -248,14 +270,16 @@
 
     $('portrait-mount').innerHTML = state.svg;
     $('seed-input').value = traits.seed;
-
-    try {
-      history.replaceState(null, '', '#' + traits.seed);
-    } catch (_) { /* ignore file:// restrictions if any */ }
+    if (opts.animate) triggerPop();
 
     renderAttributes(traits);
-    pushHistory(traits);
-    if (opts.animate) triggerPop();
+    const svgSnap = state.svg;
+    requestAnimationFrame(() => {
+      pushHistory(traits, svgSnap);
+      try {
+        history.replaceState(null, '', '#' + traits.seed);
+      } catch (_) { /* ignore file:// restrictions if any */ }
+    });
   }
 
   function randomizeAll() {
