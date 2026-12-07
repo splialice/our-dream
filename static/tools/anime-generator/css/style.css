@@ -799,3 +799,9 @@ html.is-embedded body {
   .export-row { grid-template-columns: 1fr; }
   .btn-generate { font-size: 0.98rem; padding: 14px 16px; }
 }
+
+#btn-share { margin-top: 8px; }
+.attr-reroll { white-space: nowrap; min-height: 32px; color: var(--accent-deep); }
+.just-changed { animation: trait-change 900ms ease-out; }
+@keyframes trait-change { from { background: var(--accent-soft); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .just-changed { animation: none; } }

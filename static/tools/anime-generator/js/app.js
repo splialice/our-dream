@@ -6,6 +6,7 @@
 
   const I18N = {
     en: {
+      share: 'Copy character link', shared: 'Character link copied', change: {hair:'Change hair',face:'Change face',outfit:'Change outfit',colors:'Change palette'},
       brandTitle: 'Anime Character Generator',
       brandBadge: 'Procedural Anime SVG',
       brandDesc: '100% Procedural SVG Illustration · Zero AI API · Instant Local Render',
@@ -59,6 +60,7 @@
       toastApplied: 'Character restored from seed',
     },
     zh: {
+      share: '复制角色链接', shared: '角色链接已复制', change: {hair:'换发型',face:'换五官',outfit:'换服装',colors:'换配色'},
       brandTitle: '纯代码动漫角色生成器',
       brandBadge: '原创角色扭蛋',
       brandDesc: '100% 浏览器本地纯代码 SVG 绘制 · 零 AI 接口 · 即时出图',
@@ -261,10 +263,11 @@
     for (const [cat, label, val] of info.rows) {
       const li = document.createElement('li');
       li.className = 'attr-item';
+      li.dataset.partRow = cat;
       li.innerHTML =
         `<span class="attr-key">${label}</span>` +
         `<span class="attr-val-wrap"><span class="attr-val">${val}</span>` +
-        `<button type="button" class="attr-reroll" title="${t('rerollTitle')}" aria-label="Reroll ${cat}">🎲</button></span>`;
+        `<button type="button" class="attr-reroll" title="${t('rerollTitle')}" >${t('change')[cat]}</button></span>`;
       li.querySelector('.attr-reroll').addEventListener('click', () => randomizeCategory(cat));
       list.appendChild(li);
     }
@@ -283,6 +286,9 @@
     if (opts.animate) triggerPop();
 
     renderAttributes(traits);
+    const saved = [traits.seed, ...recent.filter(seed => seed !== traits.seed)].slice(0, 10);
+    recent = saved;
+    try { localStorage.setItem('acg_recent_v1', JSON.stringify(saved)); } catch (_) {}
     const svgSnap = state.svg;
     requestAnimationFrame(() => {
       pushHistory(traits, svgSnap);
@@ -304,7 +310,12 @@
     let guard = 0;
     while (candidate === next[cat] && guard++ < 6) candidate = A.randomSegment();
     next[cat] = candidate;
+    const focused = document.activeElement;
+    const row = focused.closest('[data-part-row]');
+    const index = row && Array.from($('attr-list').children).indexOf(row);
     applySeed(formatSeed(next), { animate: true });
+    if (row) $('attr-list').children[index]?.querySelector('button')?.focus({preventScroll:true});
+    document.querySelectorAll('[data-part-row="' + cat + '"]').forEach(item => item.classList.add('just-changed'));
   }
 
   function fileBaseName() {
@@ -384,6 +395,7 @@
     }
   }
 
+  let recent = [];
   function init() {
     if (window.self !== window.top) {
       document.documentElement.classList.add('is-embedded');
@@ -414,6 +426,14 @@
       showToast(t('toastApplied'));
     });
 
+    $('btn-share').onclick = async () => {
+      const url = new URL('/generator/', location.origin);
+      url.searchParams.set('seed', state.traits.seed);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        showToast(t('shared'));
+      } catch (_) { window.prompt(t('share'), url.href); }
+    };
     $('btn-copy-seed').addEventListener('click', copySeed);
     $('btn-dl-png').addEventListener('click', downloadPNG);
     $('btn-dl-svg').addEventListener('click', downloadSVG);
@@ -428,8 +448,8 @@
 
     // Keyboard shortcut: Space / R to roll when not typing in input
     window.addEventListener('keydown', (e) => {
-      const tag = document.activeElement && document.activeElement.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest?.('input, textarea, select, button, a[href], [contenteditable="true"]')) return;
       if (e.code === 'Space' || e.key === 'r' || e.key === 'R') {
         e.preventDefault();
         randomizeAll();
@@ -440,8 +460,29 @@
 
     // Initial seed from URL hash if present, else generate fresh
     const initialHash = (location.hash || '').replace(/^#/, '').trim();
-    if (initialHash) applySeed(initialHash, { animate: false });
-    else randomizeAll();
+    let shared;
+    try { shared = new URL(window.parent.location.href).searchParams.get('seed'); } catch (_) {}
+    try {
+      const stored = JSON.parse(localStorage.getItem('acg_recent_v1'));
+      if (Array.isArray(stored)) recent = stored.filter(seed => typeof seed === 'string' && A.parseSeed(seed).seed === seed).slice(0, 10);
+    } catch (_) {}
+    const initial = shared || initialHash || recent[0] || formatSeed(randomAllSegs());
+    applySeed(initial, { animate: false });
+    const restore = recent.slice().reverse();
+    const restoreNext = () => {
+      const seed = restore.shift();
+      if (seed && !state.history.some(item => item.seed === seed) && recent.includes(seed)) {
+        const traits = A.generate(seed);
+        pushHistory(traits, A.render(traits, {prefix:'thumb_',size:128}));
+        updateHistoryCurrent(state.traits.seed);
+      }
+      if (restore.length) requestAnimationFrame(restoreNext);
+      else {
+        state.history.sort((a,b) => recent.indexOf(a.seed) - recent.indexOf(b.seed));
+        $('history-list').append(...state.history.map(item => item.btn));
+      }
+    };
+    requestAnimationFrame(restoreNext);
 
     window.addEventListener('resize', () => {
       if (window.innerWidth !== lastWidth) {

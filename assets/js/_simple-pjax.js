@@ -114,6 +114,7 @@
       
       if (mainContent && newMainContent) {
         // 直接替换内容，不添加任何动画类
+        document.body.classList.toggle('generator-page', doc.body.classList.contains('generator-page'));
         mainContent.innerHTML = newMainContent.innerHTML;
       }
       

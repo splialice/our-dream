@@ -338,6 +338,20 @@
       }
     </style>
     <script>
+      // Warm the embedded document when a reader aims at the generator link.
+      function warmGenerator(event) {
+        var link = event.target.closest && event.target.closest('a[href]');
+        if (!link || link.origin !== location.origin || !/^\/generator\/?$/.test(link.pathname)) return;
+        if (navigator.connection && navigator.connection.saveData) return;
+        if (document.getElementById('anime-gen-frame') || document.getElementById('generator-prefetch')) return;
+        var hint = document.createElement('link');
+        hint.id = 'generator-prefetch';
+        hint.rel = 'prefetch';
+        hint.href = '/tools/anime-generator/?v=20261207b';
+        document.head.appendChild(hint);
+      }
+      document.addEventListener('pointerover', warmGenerator);
+      document.addEventListener('focusin', warmGenerator);
       window.addEventListener('message', function (e) {
         if (e.origin !== window.location.origin || !e.data || e.data.type !== 'acg-height') return;
         var frame = document.getElementById('anime-gen-frame');
