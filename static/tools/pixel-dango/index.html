@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Dango — 16×16 &amp; 32×32 Pixel Art Maker &amp; Stacking Game</title>
+  <meta name="description" content="Free 16x16 and 32x32 Pixel Dango maker, sprite editor, and 8-bit stacking mini-game running locally in your browser. Zero login, crisp PNG &amp; SVG export." />
+  <link rel="canonical" href="https://pixeldango.com/tools/pixel-dango/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pixel Dango — 16×16 &amp; 32×32 Pixel Art Maker &amp; Stacking Game" />
+  <meta property="og:description" content="Free 16x16 and 32x32 Pixel Dango maker, sprite editor, and 8-bit stacking mini-game running locally in your browser. Zero login, crisp PNG &amp; SVG export." />
+  <meta property="og:url" content="https://pixeldango.com/tools/pixel-dango/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pixel Dango — 16×16 &amp; 32×32 Pixel Art Maker &amp; Stacking Game" />
+  <meta name="twitter:description" content="Free 16x16 and 32x32 Pixel Dango maker, sprite editor, and 8-bit stacking mini-game running locally in your browser. Zero login, crisp PNG &amp; SVG export." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='1' width='2' height='14' fill='%23d4a97d'/%3E%3Crect x='5' y='2' width='6' height='4' fill='%23ff9fbd'/%3E%3Crect x='5' y='6' width='6' height='4' fill='%23fff4ea'/%3E%3Crect x='5' y='10' width='6' height='4' fill='%239bd37a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css?v=20261207" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="7" y="1" width="2" height="14" fill="#fff2d6"/>
+          <rect x="5" y="2" width="6" height="4" fill="#ff9fbd"/>
+          <rect x="5" y="6" width="6" height="4" fill="#ffffff"/>
+          <rect x="5" y="10" width="6" height="4" fill="#9bd37a"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>
+          <span data-i18n="brandTitle">Pixel Dango</span>
+          <span class="brand-sub" data-i18n="brandBadge">Pixel Atelier</span>
+        </h1>
+        <p data-i18n="brandDesc">16×16 &amp; 32×32 pixel dango maker, sprite exporter &amp; cozy stacking game</p>
+      </div>
+    </div>
+    <div class="badge-group">
+      <a id="back-site-link" class="pill-badge" href="/" style="text-decoration:none;color:inherit;">← Pixel Dango</a>
+      <span class="pill-badge"><span class="dot"></span><span data-i18n="offlineBadge">Offline Ready</span></span>
+      <span class="pill-badge" data-i18n="licenseBadge">Code: MIT · Art: CC0 1.0</span>
+      <button id="btn-lang" type="button" class="pill-badge lang-btn" aria-label="Switch language">中文</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Mode">
+    <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="maker" data-i18n="tabMaker">Pixel Dango Maker</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="game" data-i18n="tabGame">Dango Stack Game</button>
+  </nav>
+
+  <!-- ==================== TAB 1: PIXEL DANGO MAKER ==================== -->
+  <main id="panel-maker" class="workspace">
+    <section class="stage-col">
+      <div class="stage-card">
+        <div class="stage-toolbar">
+          <div class="seg-group" role="group" aria-label="Resolution">
+            <button type="button" class="seg-btn is-active" data-res="32">32×32</button>
+            <button type="button" class="seg-btn" data-res="16">16×16</button>
+          </div>
+          <div class="tool-actions">
+            <button id="btn-grid" type="button" class="mini-btn is-active" data-i18n="gridBtn">Grid</button>
+            <button id="btn-undo" type="button" class="mini-btn" disabled data-i18n="btnUndo">Undo</button>
+            <button id="btn-redo" type="button" class="mini-btn" disabled data-i18n="btnRedo">Redo</button>
+            <button id="btn-reset-art" type="button" class="mini-btn" data-i18n="btnReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="maker-canvas" aria-label="Interactive pixel dango canvas"></canvas>
+        </div>
+
+        <div class="paint-bar">
+          <div class="seg-group" role="group" aria-label="Paint tools">
+            <button type="button" class="seg-btn is-active" data-tool="pen" data-i18n="toolPen">Pen</button>
+            <button type="button" class="seg-btn" data-tool="eraser" data-i18n="toolEraser">Eraser</button>
+            <button type="button" class="seg-btn" data-tool="picker" data-i18n="toolPicker">Pick</button>
+          </div>
+          <input id="brush-color" class="color-input" type="color" value="#ff9fbd" aria-label="Brush color" />
+          <div id="quick-swatches" class="swatch-row"></div>
+        </div>
+      </div>
+
+      <button id="btn-randomize" type="button" class="btn-primary">
+        <span>✦</span>
+        <span data-i18n="btnRandom">Randomize Dango</span>
+      </button>
+
+      <div class="history-bar">
+        <span class="history-label" data-i18n="historyLabel">Recent</span>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <section class="panel-col">
+      <!-- Quick Presets -->
+      <div class="card">
+        <h2 class="card-title" data-i18n="presetsTitle">Quick Presets</h2>
+        <div class="chip-grid">
+          <button type="button" class="chip-btn" data-preset="hanami" data-i18n="presetHanami">Hanami</button>
+          <button type="button" class="chip-btn" data-preset="mitarashi" data-i18n="presetMitarashi">Mitarashi</button>
+          <button type="button" class="chip-btn" data-preset="matchaRed" data-i18n="presetMatchaRed">Matcha Bean</button>
+          <button type="button" class="chip-btn" data-preset="sakuraMilk" data-i18n="presetSakuraMilk">Sakura Milk</button>
+          <button type="button" class="chip-btn" data-preset="berrySoda" data-i18n="presetBerrySoda">Berry Soda</button>
+          <button type="button" class="chip-btn" data-preset="midnight" data-i18n="presetMidnight">Midnight</button>
+        </div>
+      </div>
+
+      <!-- Three Balls -->
+      <div class="card">
+        <h2 class="card-title" data-i18n="ballsTitle">Three Dango Flavors</h2>
+        <div class="ball-grid">
+          <label class="field">
+            <span data-i18n="ballTop">Top</span>
+            <select id="ball-sel-0" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span data-i18n="ballMid">Middle</span>
+            <select id="ball-sel-1" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span data-i18n="ballBot">Bottom</span>
+            <select id="ball-sel-2" class="select-input"></select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Expression & Skewer/Deco -->
+      <div class="card">
+        <h2 class="card-title" data-i18n="faceTitle">Expression</h2>
+        <div class="chip-grid">
+          <button type="button" class="chip-btn" data-face="0" data-i18n="faceSmile">Smile</button>
+          <button type="button" class="chip-btn" data-face="1" data-i18n="faceBlush">Blush</button>
+          <button type="button" class="chip-btn" data-face="2" data-i18n="faceSleepy">Sleepy</button>
+          <button type="button" class="chip-btn" data-face="3" data-i18n="faceWink">Wink</button>
+          <button type="button" class="chip-btn" data-face="4" data-i18n="faceSparkle">Sparkle</button>
+          <button type="button" class="chip-btn" data-face="5" data-i18n="faceNone">None</button>
+        </div>
+
+        <h2 class="card-title sub-head" data-i18n="styleTitle">Skewer &amp; Toppings</h2>
+        <div class="chip-row">
+          <button type="button" class="chip-btn" data-stick="0" data-i18n="stickBamboo">Bamboo</button>
+          <button type="button" class="chip-btn" data-stick="1" data-i18n="stickPointed">Pointed</button>
+          <button type="button" class="chip-btn" data-stick="2" data-i18n="stickRibbon">Ribbon</button>
+          <button type="button" class="chip-btn" data-stick="3" data-i18n="stickDark">Roasted</button>
+        </div>
+        <div class="chip-row" style="margin-top:8px;">
+          <button type="button" class="chip-btn" data-deco="1" data-i18n="decoPetal">Sakura</button>
+          <button type="button" class="chip-btn" data-deco="2" data-i18n="decoBow">Bow</button>
+          <button type="button" class="chip-btn" data-deco="4" data-i18n="decoSteam">Steam</button>
+        </div>
+
+        <h2 class="card-title sub-head" data-i18n="bgTitle">Background</h2>
+        <div class="bg-row">
+          <button type="button" class="bg-dot is-clear" data-bg="0" title="Transparent" aria-label="Transparent"></button>
+          <button type="button" class="bg-dot" data-bg="1" style="background:#fff6e3" aria-label="Cream"></button>
+          <button type="button" class="bg-dot" data-bg="2" style="background:#ffe3ee" aria-label="Sakura"></button>
+          <button type="button" class="bg-dot" data-bg="3" style="background:#dff5e4" aria-label="Mint"></button>
+          <button type="button" class="bg-dot" data-bg="4" style="background:#d9efff" aria-label="Sky"></button>
+          <button type="button" class="bg-dot" data-bg="5" style="background:#ece3ff" aria-label="Lilac"></button>
+          <button type="button" class="bg-dot" data-bg="6" style="background:#232647" aria-label="Night"></button>
+        </div>
+      </div>
+
+      <!-- Seed & Export -->
+      <div class="card">
+        <h2 class="card-title" data-i18n="seedTitle">Dango Seed &amp; Share</h2>
+        <form id="seed-form" class="seed-row" autocomplete="off">
+          <input id="seed-input" class="seed-input" type="text" spellcheck="false" data-i18n-placeholder="seedPlaceholder" placeholder="Enter 5-char seed or phrase..." />
+          <button type="submit" class="btn-soft" data-i18n="seedApply">Apply</button>
+          <button id="btn-copy-seed" type="button" class="btn-soft" data-i18n="seedCopy">Copy Seed</button>
+        </form>
+        <button id="btn-share-link" type="button" class="btn-soft full-btn" style="margin-top:8px;" data-i18n="shareLink">Copy Share Link</button>
+
+        <h2 class="card-title sub-head" data-i18n="exportTitle">Lossless Pixel Export</h2>
+        <div class="export-grid">
+          <button id="btn-dl-native" type="button" class="btn-export primary-export">
+            <span data-i18n="dlNative">Sprite PNG</span>
+            <small id="native-size-label">32×32</small>
+          </button>
+          <button id="btn-dl-hd" type="button" class="btn-export">
+            <span data-i18n="dlHd">HD Sticker PNG</span>
+            <small>512×512</small>
+          </button>
+          <button id="btn-dl-svg" type="button" class="btn-export">
+            <span data-i18n="dlSvg">Crisp SVG</span>
+            <small data-i18n="svgSub">Vector Rects</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== TAB 2: DANGO STACK GAME ==================== -->
+  <section id="panel-game" class="game-layout is-hidden" aria-label="Dango Stack Game">
+    <div class="game-stage-card">
+      <div class="game-canvas-wrap">
+        <canvas id="game-canvas" aria-label="Dango Stack arcade canvas"></canvas>
+        <div id="game-overlay" class="game-overlay">
+          <h2 id="game-overlay-title">Dango Stack</h2>
+          <p id="game-overlay-sub">Catch 3 matching flavors from bottom to top!</p>
+          <button id="btn-game-start" type="button" class="btn-primary" style="width:auto;padding:11px 24px;">Start Stacking</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="game-side">
+      <div class="card">
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-lbl" data-i18n="gameScoreLbl">Score</span>
+            <strong id="game-score" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl" data-i18n="gameBestLbl">Best</span>
+            <strong id="game-best" class="stat-val">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl" data-i18n="gameComboLbl">Combo</span>
+            <strong id="game-combo" class="stat-val">×1</strong>
+          </div>
+        </div>
+        <div id="game-hearts" class="hearts-row" aria-label="Lives">♥♥♥</div>
+      </div>
+
+      <div class="card order-card">
+        <h2 class="card-title" data-i18n="gameOrderLbl">Target Order</h2>
+        <div id="order-preview" class="order-skewer"></div>
+      </div>
+
+      <div class="card">
+        <div class="game-btn-row">
+          <button id="btn-game-pause" type="button" class="btn-soft" disabled>Pause</button>
+          <button id="btn-game-restart" type="button" class="btn-soft" data-i18n="gameRestart">Restart</button>
+          <button id="btn-game-mute" type="button" class="btn-soft">Sound: On</button>
+        </div>
+        <h2 class="card-title sub-head" data-i18n="gameHowTitle">How to Play</h2>
+        <p class="how-text" data-i18n="gameHowBody">Move the bamboo skewer with Arrow keys, A/D, mouse, or touch drag. Catch 3 falling dango matching the target order from bottom to top. Gold stars match any flavor; avoid burnt dango!</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 4 FEATURE CARDS ==================== -->
+  <section class="feature-strip" aria-label="Highlights">
+    <div class="feature-card">
+      <div class="feature-card-head"><span class="feature-icon">✦</span><span data-i18n="feat1Title">No Login · Free</span></div>
+      <p data-i18n="feat1Desc">Zero account, zero watermark. Create and play instantly in your browser.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-head"><span class="feature-icon">▦</span><span data-i18n="feat2Title">16×16 &amp; 32×32 Sprites</span></div>
+      <p data-i18n="feat2Desc">Export native transparent game sprites or crisp 512px nearest-neighbor PNGs.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-head"><span class="feature-icon">✎</span><span data-i18n="feat3Title">Draw &amp; Play</span></div>
+      <p data-i18n="feat3Desc">Click pixels to hand-edit every dot, then switch tabs for an 8-bit stacking run.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-head"><span class="feature-icon">⬇</span><span data-i18n="feat4Title">CC0 1.0 Pixel Art</span></div>
+      <p data-i18n="feat4Desc">Free for indie games, icons, stickers, and pixel displays with clean SVG output.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div data-i18n="footerNote1">100% browser-rendered pixel art &amp; WebAudio synth. Zero external CDNs or AI APIs.</div>
+    <div data-i18n="footerNote2">Code: MIT License · Generated Art: CC0 1.0 (waives own rights where permitted; does not remove third-party rights)</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/palettes.js?v=20261207b"></script>
+  <script src="js/maker.js?v=20261207b"></script>
+  <script src="js/game.js?v=20261207b"></script>
+  <script src="js/app.js?v=20261207b"></script>
+</body>
+</html>

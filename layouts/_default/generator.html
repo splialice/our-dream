@@ -1,3 +1,28 @@
+{{ define "head" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Anime Character Generator",
+  "url": "https://pixeldango.com/generator/",
+  "description": "Free pure-code procedural SVG anime character generator running locally in your browser with deterministic seeds, per-part randomization, and 2048px PNG or vector SVG export.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and SVG",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pixel Dango",
+    "url": "https://pixeldango.com/"
+  }
+}
+</script>
+{{ end }}
 {{ define "content" }}
 <section class="tool-embed-wrap">
   <iframe

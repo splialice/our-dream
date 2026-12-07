@@ -249,7 +249,8 @@
                        currentPath === '/index.html' ||
                        currentPath.startsWith('/page/');
     const isPostPage = currentPath.startsWith('/posts/');
-    const isGeneratorPage = currentPath === '/generator/' || currentPath === '/generator';
+    const isGeneratorPage = currentPath === '/generator/' || currentPath === '/generator' ||
+                            currentPath === '/pixel-dango/' || currentPath === '/pixel-dango';
     
     // 移除所有可能的body class
     document.body.classList.remove('home', 'single-post', 'generator-page');

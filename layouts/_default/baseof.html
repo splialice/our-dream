@@ -338,32 +338,41 @@
       }
     </style>
     <script>
-      // Warm the embedded document when a reader aims at the generator link.
+      // Warm embedded tool documents when a reader aims at a tool link.
       function warmGenerator(event) {
         var link = event.target.closest && event.target.closest('a[href]');
-        if (!link || link.origin !== location.origin || !/^\/generator\/?$/.test(link.pathname)) return;
+        if (!link || link.origin !== location.origin) return;
         if (navigator.connection && navigator.connection.saveData) return;
-        if (document.getElementById('anime-gen-frame') || document.getElementById('generator-prefetch')) return;
+        var target = null, id = null, frameId = null;
+        if (/^\/generator\/?$/.test(link.pathname)) {
+          target = '/tools/anime-generator/?v=20261207b'; id = 'generator-prefetch'; frameId = 'anime-gen-frame';
+        } else if (/^\/pixel-dango\/?$/.test(link.pathname)) {
+          target = '/tools/pixel-dango/?v=20261207b'; id = 'pixel-dango-prefetch'; frameId = 'pixel-dango-frame';
+        }
+        if (!target || document.getElementById(frameId) || document.getElementById(id)) return;
         var hint = document.createElement('link');
-        hint.id = 'generator-prefetch';
+        hint.id = id;
         hint.rel = 'prefetch';
-        hint.href = '/tools/anime-generator/?v=20261207b';
+        hint.href = target;
         document.head.appendChild(hint);
       }
       document.addEventListener('pointerover', warmGenerator);
       document.addEventListener('focusin', warmGenerator);
       window.addEventListener('message', function (e) {
-        if (e.origin !== window.location.origin || !e.data || e.data.type !== 'acg-height') return;
-        var frame = document.getElementById('anime-gen-frame');
-        if (frame && typeof e.data.height === 'number' && e.data.height > 400 && e.data.height < 6000) {
-          var nextH = Math.ceil(e.data.height) + 'px';
-          if (frame.style.height !== nextH) frame.style.height = nextH;
+        if (e.origin !== window.location.origin || !e.data) return;
+        if (e.data.type === 'acg-height' || e.data.type === 'pixel-dango-height') {
+          var frameId = e.data.type === 'acg-height' ? 'anime-gen-frame' : 'pixel-dango-frame';
+          var frame = document.getElementById(frameId);
+          if (frame && typeof e.data.height === 'number' && e.data.height > 300 && e.data.height < 6000) {
+            var nextH = Math.ceil(e.data.height) + 'px';
+            if (frame.style.height !== nextH) frame.style.height = nextH;
+          }
         }
       });
     </script>
   </head>
   
-<body{{ if .IsHome }} class="home"{{ else if eq .Layout "generator" }} class="generator-page"{{ else if .IsPage }}{{ if eq .Type "posts" }} class="single-post"{{ end }}{{ end }}>
+<body{{ if .IsHome }} class="home"{{ else if or (eq .Layout "generator") (eq .Layout "pixel-dango") }} class="generator-page"{{ else if .IsPage }}{{ if eq .Type "posts" }} class="single-post"{{ end }}{{ end }}>
   {{ partial "header/header.html" . }}
   
   {{/* 顶部公告栏组件 */}}

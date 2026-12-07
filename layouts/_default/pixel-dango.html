@@ -1,0 +1,36 @@
+{{ define "head" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pixel Dango Maker & Stacking Game",
+  "url": "https://pixeldango.com/pixel-dango/",
+  "description": "Free browser-based 32x32 and 16x16 Pixel Dango art maker, pixel editor, lossless PNG/SVG sprite exporter, and 8-bit dango stacking mini-game.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pixel Dango",
+    "url": "https://pixeldango.com/"
+  }
+}
+</script>
+{{ end }}
+{{ define "content" }}
+<section class="tool-embed-wrap">
+  <iframe
+    id="pixel-dango-frame"
+    src="/tools/pixel-dango/?v=20261207b"
+    title="Pixel Dango Maker &amp; Stacking Game"
+    loading="eager"
+    style="width:100%;min-height:820px;border:0;border-radius:16px;display:block;background:transparent;"
+  ></iframe>
+</section>
+{{ end }}

@@ -99,9 +99,26 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
       icon = "/img/icons/biaoqian.svg"
 
   [[menu.main]]
-    name = "Generator"
-    url = "/generator/"
+    name = "Tools"
+    url = "#"
     weight = 3
+    identifier = "tools"
+    [menu.main.params]
+      icon = "/img/icons/zhuangbei.svg"
+
+  [[menu.main]]
+    name = "Pixel Dango"
+    url = "/pixel-dango/"
+    weight = 1
+    parent = "tools"
+    [menu.main.params]
+      icon = "/img/icons/zhuangbei.svg"
+
+  [[menu.main]]
+    name = "Anime Generator"
+    url = "/generator/"
+    weight = 2
+    parent = "tools"
     [menu.main.params]
       icon = "/img/icons/zhuangbei.svg"
 
