@@ -1,0 +1,7 @@
+{{- $seo := partial "seo/page.html" . -}}
+{{- $isPagination := gt $seo.number 1 -}}
+{{- $isSearch := or (eq .Layout "search") (eq .RelPermalink "/search/") -}}
+{{- $isThinTag := and (eq .Kind "term") (eq .Data.Singular "tag") (lt (len .Pages) 3) -}}
+{{- if or $isPagination $isSearch $isThinTag (.Params.noindex | default false) -}}
+<meta name="robots" content="noindex, follow">
+{{- end -}}

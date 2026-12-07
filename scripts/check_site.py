@@ -51,7 +51,13 @@ def audit(base):
         else:
             descriptions[p.desc[0]].append(path)
             if p.ogdesc!=p.desc or p.twdesc!=p.desc:errors.append(f'social descriptions differ: {path}')
-        if any('noindex' in r for r in p.robots):errors.append(f'unexpected noindex: {path}')
+        expected_noindex = (
+            path == '/search/'
+            or bool(re.match(r'^/page/\d+/$', path))
+            or (path.startswith('/tags/') and path.rstrip('/').count('/') >= 2 and counts.get(path, 0) < 3)
+        )
+        if any('noindex' in r for r in p.robots) and not expected_noindex:
+            errors.append(f'unexpected noindex: {path}')
     for desc,urls in descriptions.items():
         if len(urls)>1:errors.append(f'description reused: {urls}')
     if '/404.html' not in pages:errors.append('root 404.html missing: Cloudflare may use SPA fallback')
@@ -80,6 +86,7 @@ def audit(base):
     for path,p in sorted(pages.items()):
         if not path.startswith(TAXONOMY_PREFIXES) or p.alias:continue
         if path.rstrip('/').count('/')<2:continue
+        if any('noindex' in r for r in p.robots):continue
         desc=p.desc[0] if len(p.desc)==1 else ''
         if re.match(r'^.+ on Pixel Dango:',desc):
             n=counts.get(path,0);plural='s' if n!=1 else ''
