@@ -22,6 +22,14 @@
         {{ .Site.Title }}
       </span>
     </div>
+
+    <div class="footer-line footer-legal" style="font-size:0.85em;opacity:0.85;display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+      <a href="/privacy/">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms/">Terms</a>
+      <span aria-hidden="true">·</span>
+      <a href="/message/">Contact</a>
+    </div>
     
     {{/* 运行时间显示 */}}
     {{ if .Site.Params.footer.runningTime.enable }}
