@@ -39,3 +39,4 @@ import './_music-player-float.js';
 import './_particle-effect.js';
 import './_list-images.js';
 import './_math-katex.js';
+import './_reader-contact.js';

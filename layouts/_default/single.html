@@ -70,6 +70,7 @@
     <!-- 文章正文 -->
     {{ .Content }}
   </div>
+  {{ if eq .Section "posts" }}{{ partial "reader-contact.html" . }}{{ end }}
   
   <!-- 简化标签区域：直接显示标签，无标题和图标 -->
   {{ with .Params.tags }}

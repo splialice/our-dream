@@ -1,0 +1,11 @@
+{{ $subject := printf "About: %s" .Title }}
+{{ $body := printf "Article: %s\r\n\r\n" .Permalink }}
+<section class="reader-contact" aria-label="Contact the author">
+  <h2>Something to add?</h2>
+  <p>A source I missed, a correction, a game recommendation, or just a hello — I'd like to hear from you.</p>
+  <div class="contact-actions">
+    <a class="contact-primary no-pjax" href="{{ printf "mailto:hello@pixeldango.com?subject=%s&body=%s" ($subject | urlquery | replaceRE "\\+" "%20") ($body | urlquery | replaceRE "\\+" "%20") | safeURL }}">Email me about this article</a>
+    <a href="{{ "message/" | relURL }}">Other ways to email</a>
+  </div>
+  <p class="contact-note">Prefer to write your own? <a class="no-pjax" href="mailto:hello@pixeldango.com">hello@pixeldango.com</a></p>
+</section>

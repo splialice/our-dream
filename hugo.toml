@@ -219,7 +219,7 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
       icon = "/img/icons/youlian.svg"
 
   [[menu.main]]
-    name = "Guestbook"
+    name = "Contact"
     url = "/message/"
     weight = 3
     parent = "about"

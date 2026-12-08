@@ -1,0 +1,27 @@
+{{ define "content" }}
+<article class="post post-detail contact-page">
+  <header class="post-header"><h1 class="post-title">{{ .Title }}</h1></header>
+  <div class="post-content">{{ .Content }}</div>
+  <section class="reader-contact" aria-label="Email options">
+    <h2>Send a note</h2>
+    <p>A few words are enough. You don't need a formal introduction.</p>
+    <div class="contact-actions">
+      <a class="contact-primary no-pjax" href="mailto:hello@pixeldango.com?subject=Hello%20Pixel%20Dango">Write an email</a>
+      <button type="button" class="contact-copy" data-copy-email="hello@pixeldango.com">Copy email address</button>
+    </div>
+    <p><a class="no-pjax contact-address" href="mailto:hello@pixeldango.com">hello@pixeldango.com</a></p>
+    <p class="contact-note">The email button opens your email app. If nothing opens, copy the address into Gmail, Outlook, QQ Mail, or whichever inbox you use.</p>
+    <p class="contact-status" role="status" aria-live="polite"></p>
+  </section>
+  <div class="post-content">
+    <h2>What would you like to share?</h2>
+    <ul>
+      <li><a class="no-pjax" href="mailto:hello@pixeldango.com?subject=A%20correction%20or%20source%20for%20Pixel%20Dango">A correction or a source</a> — include the article link and anything I should take a look at.</li>
+      <li><a class="no-pjax" href="mailto:hello@pixeldango.com?subject=A%20game%20recommendation">A game recommendation</a> — tell me its name and what caught your attention.</li>
+      <li><a class="no-pjax" href="mailto:hello@pixeldango.com?subject=A%20question%20about%20a%20Pixel%20Dango%20tool">A tool question or bug</a> — include the page link and what happened.</li>
+      <li>Or simply tell me what you enjoyed reading. That's welcome too.</li>
+    </ul>
+    <p>Your message is private and won't appear as a public comment. Replies may come from my personal mailbox.</p>
+  </div>
+</article>
+{{ end }}
