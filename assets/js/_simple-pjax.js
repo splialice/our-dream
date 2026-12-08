@@ -66,9 +66,10 @@
     if (link.classList.contains('no-pjax')) return false;
     if (link.href.includes('#')) return false;
     
-    // 检查是否为同域链接
+    // 检查是否为同域链接（跳过 XML / RSS / JSON / 静态资源文件，避免 PJAX 吞掉 /sitemap.xml 等）
     try {
       const url = new URL(link.href);
+      if (/\.(xml|json|txt|rss|atom|pdf|zip|png|jpe?g|webp|svg)$/i.test(url.pathname)) return false;
       return url.origin === window.location.origin;
     } catch {
       return false;

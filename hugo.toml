@@ -1070,8 +1070,8 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
   # 自定义内容
   custom = """
     <div class="footer-links">
-      <a href="/about">About</a>
-      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/about/">About</a>
+      <a href="/sitemap.xml" class="no-pjax" target="_blank" rel="noopener">Sitemap</a>
     </div>
   """
 
