@@ -120,7 +120,19 @@ def main():
     if args.urls:
         urls = []
         for u in args.urls:
-            urls.append(u if u.startswith("http") else ORIGIN + u)
+            # Git Bash rewrites arguments starting with "/" into Windows paths
+            # before Python sees them, so a bare "/privacy/" arrives as
+            # "C:/.../privacy/". Reject anything that is not a path on this host
+            # rather than submitting a malformed URL that returns HTTP 422.
+            if u.startswith("http"):
+                full = u
+            elif u.startswith("/") and ":" not in u:
+                full = ORIGIN + u
+            else:
+                print("skipping %r: pass an absolute URL or a path starting with '/', "
+                      "and quote it so the shell does not rewrite it" % u)
+                return 2
+            urls.append(full)
     else:
         print("fetching %s" % SITEMAP)
         urls = parse_urls(fetch_sitemap(SITEMAP), since)
