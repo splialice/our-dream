@@ -1,0 +1,14 @@
+<section class="tool-embed-wrap tool-loading" data-tool-shell aria-busy="true">
+  <div class="tool-loading-panel" role="status" aria-live="polite">
+    <div class="tool-loading-dango" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1>{{ .title }}</h1>
+    <p data-tool-status>Preparing your canvas…</p>
+    <div class="tool-skeleton" aria-hidden="true"><span></span><span></span></div>
+    <div class="tool-recovery" hidden>
+      <button type="button" data-tool-retry>Try again</button>
+      <a href="/tools/{{ .tool }}/?v=20261209c">Open tool directly</a>
+    </div>
+  </div>
+  <iframe id="{{ .id }}" src="/tools/{{ .tool }}/?v=20261209c" title="{{ .title }}" loading="eager" style="width:100%;min-height:{{ .height }}px;border:0;border-radius:16px;display:block;background:transparent;"></iframe>
+  <noscript><p>This tool needs JavaScript. Enable it, then reload this page.</p></noscript>
+</section>

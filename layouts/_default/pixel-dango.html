@@ -24,13 +24,5 @@
 </script>
 {{ end }}
 {{ define "content" }}
-<section class="tool-embed-wrap">
-  <iframe
-    id="pixel-dango-frame"
-    src="/tools/pixel-dango/?v=20261208"
-    title="Pixel Dango Maker &amp; Stacking Game"
-    loading="eager"
-    style="width:100%;min-height:820px;border:0;border-radius:16px;display:block;background:transparent;"
-  ></iframe>
-</section>
+{{ partial "tool-embed.html" (dict "id" "pixel-dango-frame" "tool" "pixel-dango" "height" 820 "title" "Pixel Dango") }}
 {{ end }}

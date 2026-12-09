@@ -497,6 +497,13 @@
     window.ACGApp = { state, applySeed, applyLang, randomizeAll, randomizeCategory, downloadPNG, downloadSVG };
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function reportReady() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.__toolReady = true;
+      if (window.parent !== window) window.parent.postMessage({ type: 'tool-ready' }, location.origin);
+    }));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { init(); reportReady(); });
+  else { init(); reportReady(); }
 })();

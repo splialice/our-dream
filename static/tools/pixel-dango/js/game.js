@@ -145,6 +145,7 @@
       if (!wrap) return;
       // Display top-to-bottom on a mini skewer, highlighting next needed (bottom-up)
       const nextIdx = g.caught.length;
+      const mobileWrap = document.querySelector('.game-mobile-order');
       wrap.innerHTML = [2, 1, 0].map((slot) => {
         const fi = g.order[slot];
         const fl = PD.FLAVORS[fi];
@@ -152,6 +153,7 @@
         const isNext = slot === nextIdx;
         return `<span class="order-ball${done ? ' is-done' : ''}${isNext ? ' is-next' : ''}" style="background:${fl.base};border-color:${fl.line}" title="${fl.name.en}"></span>`;
       }).join('');
+      if (mobileWrap) mobileWrap.innerHTML = '<strong>Target · bottom first</strong>' + wrap.innerHTML;
     }
 
     function syncHUD() {

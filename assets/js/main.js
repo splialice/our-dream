@@ -40,3 +40,5 @@ import './_particle-effect.js';
 import './_list-images.js';
 import './_math-katex.js';
 import './_reader-contact.js';
+
+import './_tool-loading.js';

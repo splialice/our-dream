@@ -345,9 +345,9 @@
         if (navigator.connection && navigator.connection.saveData) return;
         var target = null, id = null, frameId = null;
         if (/^\/generator\/?$/.test(link.pathname)) {
-          target = '/tools/anime-generator/?v=20261207b'; id = 'generator-prefetch'; frameId = 'anime-gen-frame';
+          target = '/tools/anime-generator/?v=20261209'; id = 'generator-prefetch'; frameId = 'anime-gen-frame';
         } else if (/^\/pixel-dango\/?$/.test(link.pathname)) {
-          target = '/tools/pixel-dango/?v=20261207b'; id = 'pixel-dango-prefetch'; frameId = 'pixel-dango-frame';
+          target = '/tools/pixel-dango/?v=20261209'; id = 'pixel-dango-prefetch'; frameId = 'pixel-dango-frame';
         }
         if (!target || document.getElementById(frameId) || document.getElementById(id)) return;
         var hint = document.createElement('link');
@@ -363,7 +363,7 @@
         if (e.data.type === 'acg-height' || e.data.type === 'pixel-dango-height') {
           var frameId = e.data.type === 'acg-height' ? 'anime-gen-frame' : 'pixel-dango-frame';
           var frame = document.getElementById(frameId);
-          if (frame && typeof e.data.height === 'number' && e.data.height > 300 && e.data.height < 6000) {
+          if (frame && e.source === frame.contentWindow && typeof e.data.height === 'number' && e.data.height > 300 && e.data.height < 6000) {
             var nextH = Math.ceil(e.data.height) + 'px';
             if (frame.style.height !== nextH) frame.style.height = nextH;
           }

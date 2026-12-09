@@ -24,13 +24,5 @@
 </script>
 {{ end }}
 {{ define "content" }}
-<section class="tool-embed-wrap">
-  <iframe
-    id="anime-gen-frame"
-    src="/tools/anime-generator/?v=20261207b"
-    title="Anime Character Generator"
-    loading="eager"
-    style="width:100%;min-height:920px;border:0;border-radius:16px;display:block;background:transparent;"
-  ></iframe>
-</section>
+{{ partial "tool-embed.html" (dict "id" "anime-gen-frame" "tool" "anime-generator" "height" 920 "title" "Anime Character Generator") }}
 {{ end }}

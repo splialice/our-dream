@@ -601,3 +601,18 @@ html.is-embedded body {
   .chip-grid, .ball-grid, .export-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feature-strip { grid-template-columns: 1fr; }
 }
+
+/* Keep the target visible immediately above the touch canvas on phones. */
+.game-mobile-order { display: none; }
+@media (max-width: 900px) {
+  .game-mobile-order { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 4px 14px; font-size: .8rem; }
+  .game-mobile-order strong { white-space: nowrap; }
+  .game-mobile-order .order-ball { width: 26px; height: 26px; flex: none; }
+  .game-mobile-order .order-skewer { flex-direction: row; padding: 0; gap: 5px; }
+  .game-mobile-order .order-skewer::before { top: auto; bottom: auto; left: 4px; right: 4px; width: auto; height: 4px; }
+}
+
+@media (max-width: 900px) {
+  .game-mobile-order { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 3; width: max-content; max-width: calc(100% - 16px); margin: auto; padding: 7px 12px; border-radius: 14px; background: rgba(255, 255, 255, .94); box-shadow: 0 2px 12px rgba(50, 20, 50, .2); pointer-events: none; }
+  .game-canvas-wrap:has(.game-overlay:not(.is-hidden)) .game-mobile-order { display: none; }
+}

@@ -265,6 +265,11 @@
     });
     $('panel-maker').classList.toggle('is-hidden', activeTab !== 'maker');
     $('panel-game').classList.toggle('is-hidden', activeTab !== 'game');
+    if (activeTab === 'game' && !game) {
+      game = PD.createGame({ t });
+      game.init();
+      game.onLangChange();
+    }
     if (activeTab !== 'game' && game) game.pauseIfRunning();
     setTimeout(() => notifyHeight(true), 60);
   }
@@ -277,9 +282,7 @@
     }
 
     maker = PD.createMaker({ t, getLang: () => lang, showToast, onHeightChange: () => notifyHeight(true) });
-    game = PD.createGame({ t });
     maker.init();
-    game.init();
 
     document.querySelectorAll('[data-tab]').forEach((b) => {
       b.addEventListener('click', () => switchTab(b.dataset.tab));
@@ -299,6 +302,13 @@
     setTimeout(() => notifyHeight(true), 450);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function reportReady() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.__toolReady = true;
+      if (window.parent !== window) window.parent.postMessage({ type: 'tool-ready' }, location.origin);
+    }));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { init(); reportReady(); });
+  else { init(); reportReady(); }
 })();

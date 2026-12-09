@@ -14,7 +14,7 @@
   <meta name="twitter:title" content="Pixel Dango — 16×16 &amp; 32×32 Pixel Art Maker &amp; Stacking Game" />
   <meta name="twitter:description" content="Free 16x16 and 32x32 Pixel Dango maker, sprite editor, and 8-bit stacking mini-game running locally in your browser. Zero login, crisp PNG &amp; SVG export." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='1' width='2' height='14' fill='%23d4a97d'/%3E%3Crect x='5' y='2' width='6' height='4' fill='%23ff9fbd'/%3E%3Crect x='5' y='6' width='6' height='4' fill='%23fff4ea'/%3E%3Crect x='5' y='10' width='6' height='4' fill='%239bd37a'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="css/style.css?v=20261207" />
+  <link rel="stylesheet" href="css/style.css?v=20261209c" />
 </head>
 <body>
   <header class="topbar">
@@ -194,6 +194,7 @@
   <section id="panel-game" class="game-layout is-hidden" aria-label="Dango Stack Game">
     <div class="game-stage-card">
       <div class="game-canvas-wrap">
+        <div class="game-mobile-order" aria-label="Target order"></div>
         <canvas id="game-canvas" aria-label="Dango Stack arcade canvas"></canvas>
         <div id="game-overlay" class="game-overlay">
           <h2 id="game-overlay-title">Dango Stack</h2>
@@ -204,7 +205,7 @@
     </div>
 
     <aside class="game-side">
-      <div class="card">
+      <div class="card game-stats-card">
         <div class="stat-grid">
           <div class="stat-box">
             <span class="stat-lbl" data-i18n="gameScoreLbl">Score</span>
@@ -269,9 +270,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/palettes.js?v=20261208"></script>
-  <script src="js/maker.js?v=20261208"></script>
-  <script src="js/game.js?v=20261208"></script>
-  <script src="js/app.js?v=20261208"></script>
+  <script defer src="js/palettes.js?v=20261208"></script>
+  <script defer src="js/maker.js?v=20261208"></script>
+  <script defer src="js/game.js?v=20261209c"></script>
+  <script defer src="js/app.js?v=20261209"></script>
 </body>
 </html>
