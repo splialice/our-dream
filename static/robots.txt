@@ -8,36 +8,44 @@
 # => 在这里列出具体名字，就能盖掉上面的 Disallow。
 # ============================================================
 
-# ---------- 搜索引擎：全部放行 ----------
+# ---------- 搜索引擎：全部放行（仅屏蔽已停用的 /go/ 中转路径）----------
 User-agent: Googlebot
 Allow: /
+Disallow: /go/
 
 User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /go/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /go/
 
 User-agent: Baiduspider-image
 Allow: /
 
 User-agent: Sogou web spider
 Allow: /
+Disallow: /go/
 
 User-agent: 360Spider
 Allow: /
+Disallow: /go/
 
 User-agent: YisouSpider
 Allow: /
+Disallow: /go/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /go/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /go/
 
 # ---------- AI 搜索（用户在 AI 里提问时实时抓取，会带流量）----------
 # 注意：带 -User / -Fetcher 后缀的一般是"用户实时检索"，不是"训练"
@@ -115,6 +123,7 @@ Disallow: /
 # ---------- 默认 ----------
 User-agent: *
 Allow: /
+Disallow: /go/
 
 # 站点地图
 Sitemap: https://pixeldango.com/sitemap.xml
