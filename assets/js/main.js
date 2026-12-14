@@ -1,7 +1,6 @@
 // Hugo 会自动压缩、加指纹
 import './_navigation.js';
 import './_float-buttons.js';
-import './_danmaku.js'; 
 import './_code-block.js'; 
 import './_toc.js';
 import './_post-image-viewer.js';
@@ -23,19 +22,15 @@ import './_post-actions.js';
 import './_tabs.js';
 import './_collapse.js';
 import './_timeline.js';
-import './_music.js';
 import './_reply-visible.js';
 import './_running-time.js';
 import './_pinned-style.js';
 import './_data-page.js';
-import './_encryption.js';
 import './_life-time.js';
 import './_data-stats.js';
 import './_hitokoto.js';
 import './_visitor-info.js';
 import './_random-image.js';
-import './_music-aside.js';
-import './_music-player-float.js';
 import './_particle-effect.js';
 import './_list-images.js';
 import './_math-katex.js';
