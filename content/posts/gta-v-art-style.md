@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the GTA V art style? Rockstar never gave it one official name. Aaron Garbut on capturing the feeling of California, a lighting system built over years, and the GDC idea of spatial cinematography."
 summary: "A city assembled from research and handcraft, not a filter with a name."
-tags: ["Game art direction", "Los Santos", "Lighting", "Game design"]
+tags: ["Game art direction", "Game design"]
 categories: ["Game history"]
 cover: "/img/covers/gta-v-art-style.webp"
 comments: true

@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "How Evil Castle's Tower of Salvation works in Brown Dust 2: 30-floor Slay-the-Spire branching runs, drafting costumes, artifacts, Lost Silver shops, and account carryover."
 summary: "A 30-floor Slay-the-Spire-style roguelike built on Brown Dust 2's grid combat."
-tags: ["Brown Dust 2", "GAMFS N", "Roguelike", "Game design"]
+tags: ["Brown Dust 2", "GAMFS N", "Game design"]
 categories: ["Game design"]
 cover: "/img/covers/brown-dust-2-tower-of-salvation.webp"
 comments: true

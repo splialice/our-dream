@@ -7,7 +7,7 @@ draft: false
 author: "Pixel Dango"
 description: "How Pixel Dango's pure-code SVG anime character generator works under the hood: deterministic four-segment seeds, Catmull-Rom hair curves, anti-clipping rules, and the DOM stutter we fixed."
 summary: "Twelve static files, 145 KB uncompressed, no PNG packs and no AI API. How we built a deterministic SVG anime portrait generator and fixed the bugs that showed up after embedding it."
-tags: ["character design", "build log", "indie development"]
+tags: ["Character design", "Build log", "Indie development"]
 categories: ["Site building"]
 cover: "/img/covers/pure-code-anime-generator.svg"
 comments: true

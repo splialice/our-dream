@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Dragon Quest creator Yuji Horii on why DQ10 is getting a Gemini-powered AI Slimey: not an NPC replacement, but a game character players might treat as a friend."
 summary: "Horii wants an AI companion that lowers the barrier to talking — and the comments show how split players are."
-tags: ["Dragon Quest", "AI in games", "Yuji Horii", "Game design"]
+tags: ["AI in games", "Game design"]
 categories: ["Game design"]
 cover: "/img/covers/dragon-quest-ai-slimey-friend.webp"
 comments: true

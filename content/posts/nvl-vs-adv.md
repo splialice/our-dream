@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "NVL vs ADV: two common visual novel text layouts, what the abbreviations mean, and why a single game can mix both modes."
 summary: "ADV advances one dialogue unit in a bottom box; NVL stacks several units."
-tags: ["NVL", "ADV", "Visual novel UI", "Ren'Py"]
+tags: ["Visual novel", "Game design"]
 categories: ["Game design", "Visual novel"]
 cover: "/img/covers/nvl-vs-adv.webp"
 comments: true

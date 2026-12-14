@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "SAEKO: Giantess Dating Sim is a Steam psychological thriller disguised as a romance game—splitting between desk-drawer survival by day and lethal real-time dialogue by night."
 summary: "Thumb-sized, trapped in a desk drawer, and one bad dialogue choice away from being squashed."
-tags: ["SAEKO", "Visual novel", "Psychological horror", "Indie games"]
+tags: ["Visual novel", "Psychological horror", "Indie games"]
 categories: ["Visual novel", "Game culture"]
 cover: "/img/covers/saeko-giantess-dating-sim.webp"
 comments: true

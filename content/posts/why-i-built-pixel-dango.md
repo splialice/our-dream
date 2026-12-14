@@ -7,8 +7,8 @@ draft: false
 author: "Pixel Dango"
 description: "How Pixel Dango's 32×32 and 16×16 pixel dango maker and 8-bit stacking game came together: fighting for dots at 16px, a 24-bit seed budget, and the iframe bugs that nearly broke the page."
 summary: "Running pixeldango.com without a single pixel dango on it felt absurd—so I built a 32×32 & 16×16 maker with a 24-bit seed, a crisp SVG exporter, and a stacking game."
-tags: ["build log", "indie development", "Hugo"]
-categories: ["Site building"]
+tags: ["Build log", "Indie development", "Hugo"]
+categories: ["Pixel art", "Site building"]
 cover: "/img/covers/why-i-built-pixel-dango.svg"
 comments: true
 primary_keyword: "Pixel Dango Maker"

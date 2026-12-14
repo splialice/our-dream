@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the Cuphead art style? Hand-drawn cel animation inspired by 1930s cartoons, what the developers called it, and why it is not cel shading."
 summary: "A specific studio, a specific cartoon tradition, and a specific production shortcut that saved the game."
-tags: ["Cuphead", "Cel animation", "Game art direction", "1930s animation"]
+tags: ["Game art direction", "Game history"]
 categories: ["Game history"]
 cover: "/img/covers/cuphead-art-style.webp"
 comments: true

@@ -7,8 +7,8 @@ draft: false
 author: "Pixel Dango"
 description: "Why pixel art turns blurry when exported or resized, and how to use Nearest Neighbor interpolation, integer scaling, and lossless PNG settings across Aseprite, Photoshop, GIMP, CSS, and online tools."
 summary: "If your 16×16 or 32×32 pixel art turns muddy the moment you share it, the problem is almost always interpolation or non-integer scaling. Here is the exact Nearest Neighbor export checklist."
-tags: ["Pixel art", "Technical notes", "Game art direction", "Indie development"]
-categories: ["Technical notes", "Game design"]
+tags: ["Pixel art", "Build log", "Game art direction", "Indie development"]
+categories: ["Pixel art", "Technical notes", "Game design"]
 cover: "/img/covers/pixel-art-nearest-neighbor-export.webp"
 comments: true
 primary_keyword: "pixel art nearest neighbor export"

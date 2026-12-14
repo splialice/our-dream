@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Developer Astronauts' own survey: over 60% of its players expect bad endings, about 40% hope for pure love stories. Why the studio refuses to drop either."
 summary: "A studio asked its own players about bad endings, then refused to choose between them. What the answers actually say."
-tags: ["LABYRINTHOS", "Visual novel", "Narrative design", "Astronauts"]
+tags: ["Visual novel", "Narrative design"]
 categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/labyrinthos-bad-endings.webp"
 comments: true

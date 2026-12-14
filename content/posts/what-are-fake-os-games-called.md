@@ -7,7 +7,7 @@ draft: false
 author: "Pixel Dango"
 description: "'Fake OS' is the name 150+ developers agreed on in 2026. It is not a verified Valve-established Steam tag, and the organisers say every other name is equally valid."
 summary: "Interface Sims, Found Device games, desktop dramas: one genre, several names, and a campaign to make one of them stick."
-tags: ["Fake OS", "Interface Sims", "Steam", "Genre naming", "InterfaceX26"]
+tags: ["Fake OS", "Steam", "Game genres"]
 categories: ["Game history"]
 cover: "/img/covers/what-are-fake-os-games-called.webp"
 comments: true

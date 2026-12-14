@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Why Love Delivery holds 96% positive reviews on Steam: starting as a broke shut-in comedy with a weekly planner before turning into a tender, healing romance."
 summary: "Starts like a broke-shut-in meme dating sim, ends like a warm hand pulling you off rock bottom."
-tags: ["Love Delivery", "Visual novel", "Romance games", "Indie games"]
+tags: ["Visual novel", "Romance games", "Indie games"]
 categories: ["Visual novel", "Game culture"]
 cover: "/img/covers/love-delivery-visual-novel.webp"
 comments: true

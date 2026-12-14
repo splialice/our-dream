@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "A Cloudflare Pages build died five seconds after a clean git clone. The publish job still reported nine successes. None of the nine articles were live."
 categories: ["Site building"]
-tags: ["Hugo", "Cloudflare Pages", "CI", "Deployment", "Postmortem"]
+tags: ["Hugo", "Cloudflare Pages", "Build log"]
 cover: "/img/covers/cf-outage-504.png"
 ---
 

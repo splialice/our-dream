@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is a kinetic novel? Key's official definition, the 2004 Planetarian origin, and why it means no choices or very few choices."
 summary: "No choices or almost none, one fixed story, and a term that began as a Key label."
-tags: ["Kinetic novel", "Visual novel", "Planetarian", "Game genres"]
+tags: ["Visual novel", "Game genres"]
 categories: ["Game design", "Visual novel"]
 cover: "/img/covers/kinetic-novel-meaning.webp"
 comments: true

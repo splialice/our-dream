@@ -7,8 +7,8 @@ draft: false
 author: "Pixel Dango"
 description: "Why Coffee Talk hits such a warm, unhurried chord: a midnight Seattle cafe where you mix three ingredients, pour latte art, and listen to regulars talk through the rain."
 summary: "No timers, no stats, no world-ending crisis—just a rainy-night pixel cafe, three ingredients behind the bar, and regulars who drop by after midnight because they need someone to listen."
-tags: ["Visual novel", "Indie games", "Pixel art", "Cozy games"]
-categories: ["Visual novel", "Game culture"]
+tags: ["Visual novel", "Indie games", "Pixel art"]
+categories: ["Pixel art", "Visual novel", "Game culture"]
 cover: "/img/covers/coffee-talk.webp"
 comments: true
 primary_keyword: "Coffee Talk visual novel"

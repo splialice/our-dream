@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Why Aokana - Four Rhythms Across the Blue stands out among romance visual novels: bright coastal art, four distinct heroine routes, and high-speed Flying Circus aerial matches."
 summary: "Anti-gravity shoes, bright coastal skies, and one of the most polished romance visual novels on Steam."
-tags: ["Aokana", "Visual novel", "Romance games", "sprite"]
+tags: ["Visual novel", "Romance games", "Pixel art"]
 categories: ["Visual novel", "Game culture"]
 cover: "/img/covers/aokana-four-rhythms-across-the-blue.webp"
 comments: true

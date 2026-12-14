@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is a visual novel? A form built around reading, not a fixed set of mechanics — and why Danganronpa, Persona and Omori all get called one despite their store genres."
 summary: "The form, the name, and three games that sit across the boundary."
-tags: ["Visual novel", "Danganronpa", "Persona", "Omori"]
+tags: ["Visual novel", "Game culture"]
 categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/what-is-a-visual-novel.webp"
 comments: true

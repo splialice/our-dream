@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the Journey art style? How colour, minimal shapes and hand-painted shadows carry an emotional arc, according to Jenova Chen and Matt Nava."
 summary: "A colour script, a red silhouette, and a blue sky saved for the ending."
-tags: ["Journey", "Game art direction", "Colour script", "thatgamecompany"]
+tags: ["Game art direction", "Colour script"]
 categories: ["Game history"]
 cover: "/img/covers/journey-art-style.webp"
 comments: true

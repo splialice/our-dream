@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is an otome game? The first was Angelique in 1994, but players named the genre years later. The Ruby Party story, the heroine who grew from 17 to 25, and how it differs from dating sims."
 summary: "A genre named by its readers, not its makers."
-tags: ["Otome game", "Dating sim", "Game genres", "Angelique"]
+tags: ["Visual novel", "Dating sim", "Game genres"]
 categories: ["Game culture", "Game design"]
 cover: "/img/covers/what-is-an-otome-game.webp"
 comments: true

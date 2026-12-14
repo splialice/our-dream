@@ -7,7 +7,7 @@ draft: false
 author: "Pixel Dango"
 description: "A store page is a dated snapshot of metadata, not a development record. Six Steam apps checked against the public appdetails endpoint, and what those fields can and cannot prove."
 summary: "Reading Steam appdetails as a historical document, and why a live storefront cannot prove two games share a development history."
-tags: ["Steam", "Steam API", "Borderlands"]
+tags: ["Steam", "Borderlands"]
 categories: ["Technical notes"]
 cover: "/img/covers/what-a-steam-page-cant-tell-you.webp"
 comments: true

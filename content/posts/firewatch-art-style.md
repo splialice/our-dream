@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the Firewatch art style? Bold shapes, distinct colour layers, real-world references and a small set of hand-made trees, explained from Jane Ng's talks and interviews."
 summary: "A poster as the goal, a colour script as the structure, and 23 trees for the whole forest."
-tags: ["Firewatch", "Game art direction", "Colour script", "Campo Santo"]
+tags: ["Game art direction", "Colour script"]
 categories: ["Game history"]
 cover: "/img/covers/firewatch-art-style.webp"
 comments: true

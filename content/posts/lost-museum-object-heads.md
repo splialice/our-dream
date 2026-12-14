@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Why does Lost Museum give its characters object heads? The producer explains Chromageists, the refusal to reveal a human form, and building a museum mystery around paintings."
 summary: "A museum mystery where the paintings have object-headed spirits, and a deliberate refusal to turn them back into humans."
-tags: ["Lost Museum", "Visual novel", "Character design", "Game art direction"]
+tags: ["Visual novel", "Character design", "Game art direction"]
 categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/lost-museum-object-heads.webp"
 comments: true

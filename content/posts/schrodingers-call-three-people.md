@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "How a three-person team built Schrödinger's Call over four years: a custom scripting language, 15-minute music drafts, 10-minute rough visuals, and one scene made together."
 summary: "Three people, four years, and a homemade script that times text, effects and sound as one scene."
-tags: ["Schrodinger's Call", "Visual novel", "Game development", "Narrative design"]
+tags: ["Visual novel", "Narrative design"]
 categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/schrodingers-call-three-people.webp"
 comments: true

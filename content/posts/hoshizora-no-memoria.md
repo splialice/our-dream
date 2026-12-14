@@ -7,7 +7,7 @@ draft: false
 author: "Pixel Dango"
 description: "Why Hoshizora no Memoria -Wish upon a Shooting Star- works so well as a pure romance visual novel: lively astronomy club afternoons, playful teasing, and quiet summer nights under the Milky Way."
 summary: "A classic, unhurried romance galgame set in a starry coastal town—balancing noisy, endearing afternoons inside a tiny astronomy club with a wistful childhood promise waiting on the hill."
-tags: ["Visual novel", "Romance games", "Anime games", "Indie games"]
+tags: ["Visual novel", "Romance games", "Indie games"]
 categories: ["Visual novel", "Game culture"]
 cover: "/img/covers/hoshizora-no-memoria.webp"
 comments: true

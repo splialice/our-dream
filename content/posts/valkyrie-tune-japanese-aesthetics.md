@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Former Idolmaster director Akihiro Ishihara on Valkyrie Tune: a cute visual novel with a philosophical turn, and why he refused to water down its Japanese aesthetics for overseas players."
 summary: "Cute girls, dark questions — and a director who thinks overseas players are being underestimated."
-tags: ["Valkyrie Tune", "Visual novel", "Idolmaster", "Game design"]
+tags: ["Visual novel", "Game design"]
 categories: ["Game culture", "Visual novel"]
 cover: "/img/covers/valkyrie-tune-japanese-aesthetics.webp"
 comments: true

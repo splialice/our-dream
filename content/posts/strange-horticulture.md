@@ -7,7 +7,7 @@ draft: false
 author: "Pixel Dango"
 description: "Why Strange Horticulture is quietly terrifying: behind a rainy plant shop counter with a sleeping black cat, you inspect unlabeled leaves—and realize too late what you just handed a stranger."
 summary: "On the surface, Strange Horticulture feels like a cozy rainy-day shop sim. Then you realize you have been calmly tying neat paper tags onto poisons and hallucinogens—and watching strangers carry them out into the dark."
-tags: ["Indie games", "Puzzle games", "Narrative design", "Detective games"]
+tags: ["Indie games", "Narrative design"]
 categories: ["Game design", "Game culture"]
 cover: "/img/covers/strange-horticulture.webp"
 comments: true

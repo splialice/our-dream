@@ -7,7 +7,7 @@ draft: false
 author: "Pixel Dango"
 description: "What makes Supergiant Games' Transistor stand out: a voiceless singer in a gilded dress, a talking circuit-board sword, freeze-frame tactical combat, and a city painted in gold leaf and neon."
 summary: "A fast, stylish sci-fi action RPG about a singer who lost her voice, a glowing sword carrying the voice of the man who died for her, and a combat system that lets you freeze time like choreography."
-tags: ["Indie games", "Game art direction", "Game design", "Action RPG"]
+tags: ["Indie games", "Game art direction", "Game design"]
 categories: ["Game design", "Game culture"]
 cover: "/img/covers/transistor.webp"
 comments: true

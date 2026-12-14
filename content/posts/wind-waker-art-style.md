@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the Wind Waker art style? Nintendo's developers explain the move from a realistic demo to toon shading, and why the change helped puzzle readability."
 summary: "A realistic demo, a sketch that changed direction, and an interview recorded years later."
-tags: ["The Wind Waker", "Toon shading", "Game art direction", "Nintendo"]
+tags: ["Toon shading", "Game art direction"]
 categories: ["Game history"]
 cover: "/img/covers/wind-waker-art-style.webp"
 comments: true

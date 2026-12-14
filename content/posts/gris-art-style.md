@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the GRIS art style? Nomada Studio on colour scripts, mutable character design, and references from Journey, Shadow of the Colossus, Ghibli and Moebius."
 summary: "A story carried by colour, statues and a deliberately simple silhouette."
-tags: ["GRIS", "Game art direction", "Nomada Studio", "2D animation"]
+tags: ["GRIS", "Game art direction", "Nomada Studio"]
 categories: ["Game history"]
 cover: "/img/covers/gris-art-style.webp"
 comments: true

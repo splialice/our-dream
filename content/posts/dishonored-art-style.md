@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "What is the Dishonored art style? How Arkane built Dunwall from London, Edinburgh, maritime costume, 1940s illustration and deliberate stylization."
 summary: "No single technique name: a city assembled from real research, illustration and anti-photorealistic choices."
-tags: ["Dishonored", "Game art direction", "Concept art", "Dunwall"]
+tags: ["Game art direction", "Concept art"]
 categories: ["Game history"]
 cover: "/img/covers/dishonored-art-style.webp"
 comments: true

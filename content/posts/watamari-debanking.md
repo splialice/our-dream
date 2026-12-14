@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "How a yuri visual novel was indefinitely delayed when a bank blocked transfers of its Steam revenue over adult-content patches — and why the developer says the paperwork was pointless."
 summary: "A sale triggered a money-laundering flag, and a game lost months. A story about payment pipelines, not patches."
-tags: ["Watamari", "Visual novel", "Game industry", "Indie development"]
+tags: ["Visual novel", "Game industry", "Indie development"]
 categories: ["Game industry", "Visual novel"]
 cover: "/img/covers/watamari-debanking.webp"
 comments: true

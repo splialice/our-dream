@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Big Walk got 400+ negative reviews after disclosing a 10-line AI-assisted bug fix. A story about a tricky IGF edge case, day-by-day Steam review data, and whether honesty gets punished."
 summary: "A beloved indie game disclosed minimal AI use — and became the AI debate's most awkward test case."
-tags: ["Big Walk", "House House", "AI in games", "Game industry"]
+tags: ["AI in games", "Game industry"]
 categories: ["Game culture", "Game industry"]
 cover: "/img/covers/big-walk-ai-bug-backlash.webp"
 comments: true

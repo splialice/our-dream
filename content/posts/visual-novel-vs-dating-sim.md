@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "Visual novel vs dating sim: a narrative form versus a romance simulation genre, with the stat, calendar and love-meter boundary explained."
 summary: "One label describes story presentation; the other describes relationship simulation."
-tags: ["Visual novel", "Dating sim", "Game genres", "Japanese games"]
+tags: ["Visual novel", "Dating sim", "Game genres"]
 categories: ["Game design", "Visual novel"]
 cover: "/img/covers/visual-novel-vs-dating-sim.webp"
 comments: true

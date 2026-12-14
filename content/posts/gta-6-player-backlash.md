@@ -6,7 +6,7 @@ draft: false
 author: "Pixel Dango"
 description: "GTA 6 scored 99 with critics and around 5.6 with players. A look at the Lucia backlash, the honour and relationship systems, and why Rockstar says every choice serves a couple on the run."
 summary: "The 99 is for a game. The 5.6 is for GTA."
-tags: ["GTA 6", "Game industry", "Game culture", "Player backlash"]
+tags: ["Game industry", "Game culture"]
 categories: ["Game culture", "Game industry"]
 cover: "/img/covers/gta-6-player-backlash.webp"
 comments: true
