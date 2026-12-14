@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Art Nearest Neighbor Resizer &amp; Exporter — Pixel Dango</title>
+  <meta name="description" content="Free online nearest neighbor pixel art resizer and exporter. Upscale 16x16 or 32x32 sprites by 2x, 4x, 8x, or 16x with zero blur, compare smooth vs crisp, and export lossless PNGs." />
+  <link rel="canonical" href="https://pixeldango.com/tools/pixel-resizer/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pixel Art Nearest Neighbor Resizer &amp; Exporter — Pixel Dango" />
+  <meta property="og:description" content="Free online nearest neighbor pixel art resizer and exporter. Upscale 16x16 or 32x32 sprites by 2x, 4x, 8x, or 16x with zero blur, compare smooth vs crisp, and export lossless PNGs." />
+  <meta property="og:url" content="https://pixeldango.com/tools/pixel-resizer/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pixel Art Nearest Neighbor Resizer &amp; Exporter — Pixel Dango" />
+  <meta name="twitter:description" content="Free online nearest neighbor pixel art resizer and exporter. Upscale 16x16 or 32x32 sprites by 2x, 4x, 8x, or 16x with zero blur, compare smooth vs crisp, and export lossless PNGs." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#ff7eb6" />
+            <rect x="13" y="2" width="9" height="9" rx="1.5" fill="#7ec8ff" />
+            <rect x="2" y="13" width="9" height="9" rx="1.5" fill="#8be0a4" />
+            <rect x="13" y="13" width="9" height="9" rx="1.5" fill="#ffd27d" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title" data-i18n="title">Pixel Art Nearest Neighbor Resizer</h1>
+          <p class="brand-sub" data-i18n="subtitle">Upscale pixel art &amp; game sprites cleanly in your browser — zero blur, no login</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="back-link" href="/" data-i18n="backHome">← Back to Pixel Dango</a>
+        <button id="lang-toggle" class="btn btn-ghost" type="button">中文</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left: Dropzone + Preview -->
+      <section class="card preview-card">
+        <div class="preview-toolbar">
+          <div class="meta-pill" id="dims-pill" data-i18n="noImage">No image loaded</div>
+          <div class="toolbar-right">
+            <button id="btn-sample" class="btn btn-soft" type="button" data-i18n="trySample">Try 32×32 Sample</button>
+            <button id="btn-upload-top" class="btn btn-soft" type="button" data-i18n="uploadBtn">Upload Image</button>
+            <input id="file-input" type="file" accept="image/png,image/webp,image/gif,image/jpeg" hidden />
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload or drop pixel art image">
+          <div id="empty-state" class="empty-state">
+            <div class="drop-icon" aria-hidden="true">⬆️</div>
+            <p class="drop-title" data-i18n="dropTitle">Drop a pixel art image here, click to upload, or press Ctrl+V</p>
+            <p class="drop-hint" data-i18n="dropHint">Supports PNG, WebP, GIF, JPG • 100% processed locally in your browser</p>
+          </div>
+
+          <div id="canvas-stage" class="canvas-stage checkerboard" hidden>
+            <canvas id="preview-canvas"></canvas>
+            <div id="compare-badge" class="compare-badge" hidden data-i18n="smoothBadge">Previewing Smooth (Blurry)</div>
+          </div>
+        </div>
+
+        <div class="preview-footer">
+          <div class="toggle-group">
+            <button id="btn-compare" class="btn btn-outline" type="button" disabled data-i18n="compareSmooth">Compare: Smooth (Blurry)</button>
+            <button id="btn-checker" class="btn btn-outline is-active" type="button" data-i18n="checkerOn">Checkerboard: On</button>
+          </div>
+          <div id="scale-warning" class="scale-warning" hidden data-i18n="nonIntegerWarn">
+            Non-integer scale: pixel sizes may look uneven. Use 2×, 4×, 8×, or 16× for crisp uniform pixels.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Controls + Export -->
+      <aside class="card controls-card">
+        <div class="steps-bar" data-i18n="stepsGuide">1. Drop / Ctrl+V image → 2. Pick 2×–16× → 3. Download PNG</div>
+        <div class="control-group">
+          <label class="group-label" data-i18n="scalePresets">Integer Scale Multiplier</label>
+          <div class="preset-grid" id="scale-presets">
+            <button type="button" class="preset-btn" data-scale="2">2×</button>
+            <button type="button" class="preset-btn" data-scale="4">4×</button>
+            <button type="button" class="preset-btn is-active" data-scale="8">8×</button>
+            <button type="button" class="preset-btn" data-scale="16">16×</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="group-header">
+            <label class="group-label" data-i18n="customSize">Output Dimensions (px)</label>
+            <label class="checkbox-inline">
+              <input id="lock-ratio" type="checkbox" checked />
+              <span data-i18n="lockRatio">Lock ratio</span>
+            </label>
+          </div>
+          <div class="dim-inputs">
+            <div class="input-box">
+              <span>W</span>
+              <input id="out-width" type="number" min="1" max="8192" value="256" disabled />
+            </div>
+            <span class="dim-x">×</span>
+            <div class="input-box">
+              <span>H</span>
+              <input id="out-height" type="number" min="1" max="8192" value="256" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="group-label" data-i18n="bgOption">Export Background</label>
+          <div class="bg-pills" id="bg-pills">
+            <button type="button" class="bg-btn is-active" data-bg="transparent" data-i18n="bgTransparent">Transparent</button>
+            <button type="button" class="bg-btn" data-bg="#ffffff" data-i18n="bgWhite">White</button>
+            <button type="button" class="bg-btn" data-bg="#18181b" data-i18n="bgDark">Dark</button>
+            <label class="bg-custom" title="Custom background color">
+              <input id="bg-color-picker" type="color" value="#fff5f7" />
+              <span data-i18n="bgCustom">Custom</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="control-group export-actions">
+          <button id="btn-download" class="btn btn-primary" type="button" disabled data-i18n="downloadPng">Download Nearest-Neighbor PNG</button>
+          <div class="secondary-exports">
+            <button id="btn-copy" class="btn btn-outline" type="button" disabled data-i18n="copyPng">Copy PNG</button>
+            <button id="btn-download-1x" class="btn btn-outline" type="button" disabled data-i18n="download1x">Download 1× PNG</button>
+          </div>
+          <p id="status-msg" class="status-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="cross-links">
+          <span data-i18n="moreTools">More free Pixel Dango tools:</span>
+          <a href="/pixel-dango/" target="_top" data-i18n="linkDango">Pixel Dango Maker</a> ·
+          <a href="/generator/" target="_top" data-i18n="linkAnime">Anime Avatar SVG</a>
+        </div>
+      </aside>
+    </main>
+
+    <section class="features-grid" aria-label="Key Features">
+      <article class="feature-card">
+        <h2 data-i18n="f1Title">True Nearest Neighbor</h2>
+        <p data-i18n="f1Desc">Canvas imageSmoothingEnabled is strictly turned off so every pixel stays razor-sharp without anti-aliased halos.</p>
+      </article>
+      <article class="feature-card">
+        <h2 data-i18n="f2Title">Integer Scale Guard</h2>
+        <p data-i18n="f2Desc">Quick 2×, 4×, 8×, and 16× presets plus automatic warnings whenever a custom size breaks pixel uniformity.</p>
+      </article>
+      <article class="feature-card">
+        <h2 data-i18n="f3Title">Instant Crisp vs Blurry Check</h2>
+        <p data-i18n="f3Desc">Toggle Smooth (Bilinear) comparison in one click to verify why standard resizers blur small sprites.</p>
+      </article>
+      <article class="feature-card">
+        <h2 data-i18n="f4Title">100% Local &amp; Private</h2>
+        <p data-i18n="f4Desc">Your sprites never leave your device. No account, no watermarks, and instant clipboard paste support.</p>
+      </article>
+    </section>
+
+    <section class="card guide-card">
+      <h2 data-i18n="guideTitle">Quick Guide: Exporting Pixel Art Without Blurring</h2>
+      <div class="guide-cols">
+        <div>
+          <h3 data-i18n="g1Title">Always upscale by integer multiples</h3>
+          <p data-i18n="g1Text">A 32×32 sprite scaled by 8× becomes 256×256, where every original dot turns into a clean 8×8 square. Scaling to an uneven number like 100×100 forces some pixels to be 3px wide and others 4px wide.</p>
+        </div>
+        <div>
+          <h3 data-i18n="g2Title">When to use Nearest Neighbor vs Smooth</h3>
+          <p data-i18n="g2Text">Use Nearest Neighbor for pixel art, retro game sprites, QR codes, and crisp UI icons. Avoid it for real-world photos or soft gradients, where bilinear/bicubic smoothing prevents jagged stair-stepping.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span data-i18n="footerNote">100% browser-side Canvas Nearest-Neighbor resizer • No images uploaded or stored</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

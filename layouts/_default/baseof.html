@@ -348,6 +348,8 @@
           target = '/tools/anime-generator/?v=20261209'; id = 'generator-prefetch'; frameId = 'anime-gen-frame';
         } else if (/^\/pixel-dango\/?$/.test(link.pathname)) {
           target = '/tools/pixel-dango/?v=20261209'; id = 'pixel-dango-prefetch'; frameId = 'pixel-dango-frame';
+        } else if (/^\/pixel-resizer\/?$/.test(link.pathname)) {
+          target = '/tools/pixel-resizer/?v=20261209c'; id = 'pixel-resizer-prefetch'; frameId = 'pixel-resizer-frame';
         }
         if (!target || document.getElementById(frameId) || document.getElementById(id)) return;
         var hint = document.createElement('link');
@@ -360,8 +362,8 @@
       document.addEventListener('focusin', warmGenerator);
       window.addEventListener('message', function (e) {
         if (e.origin !== window.location.origin || !e.data) return;
-        if (e.data.type === 'acg-height' || e.data.type === 'pixel-dango-height') {
-          var frameId = e.data.type === 'acg-height' ? 'anime-gen-frame' : 'pixel-dango-frame';
+        if (e.data.type === 'acg-height' || e.data.type === 'pixel-dango-height' || e.data.type === 'resizer-height') {
+          var frameId = e.data.type === 'acg-height' ? 'anime-gen-frame' : (e.data.type === 'pixel-dango-height' ? 'pixel-dango-frame' : 'pixel-resizer-frame');
           var frame = document.getElementById(frameId);
           if (frame && e.source === frame.contentWindow && typeof e.data.height === 'number' && e.data.height > 300 && e.data.height < 6000) {
             var nextH = Math.ceil(e.data.height) + 'px';
@@ -372,7 +374,7 @@
     </script>
   </head>
   
-<body{{ if .IsHome }} class="home"{{ else if or (eq .Layout "generator") (eq .Layout "pixel-dango") }} class="generator-page"{{ else if .IsPage }}{{ if eq .Type "posts" }} class="single-post"{{ end }}{{ end }}>
+<body{{ if .IsHome }} class="home"{{ else if or (eq .Layout "generator") (eq .Layout "pixel-dango") (eq .Layout "pixel-resizer") }} class="generator-page"{{ else if .IsPage }}{{ if eq .Type "posts" }} class="single-post"{{ end }}{{ end }}>
   {{ partial "header/header.html" . }}
   
   {{/* 顶部公告栏组件 */}}

@@ -1,6 +1,6 @@
 .tool-embed-wrap { position: relative; }
 .tool-loading-panel { position: absolute; inset: 0; z-index: 1; padding: 64px 24px; border-radius: 16px; background: var(--bg); color: var(--fg); text-align: center; }
-.tool-loading-panel h1 { font-size: 1.5rem; margin: 20px 0 10px; }
+.tool-loading-panel .tool-loading-title { font-size: 1.5rem; font-weight: 700; margin: 20px 0 10px; }
 .tool-loading iframe { opacity: 0; visibility: hidden; }
 .tool-embed-wrap iframe { transition: opacity .18s ease; }
 .tool-embed-wrap:not(.tool-loading) .tool-loading-panel { display: none; }

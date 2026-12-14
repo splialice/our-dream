@@ -1,0 +1,146 @@
+{{ define "head" }}
+<style>
+  .tool-seo-guide {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 28px 32px;
+    background: var(--card-bg, rgba(255, 255, 255, 0.92));
+    border: 1px solid rgba(140, 110, 125, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(24, 18, 28, 0.05);
+    color: inherit;
+    line-height: 1.72;
+  }
+  .tool-seo-guide h1 {
+    margin: 0 0 12px;
+    font-size: 1.42rem;
+    line-height: 1.35;
+  }
+  .tool-seo-guide h3 {
+    margin: 22px 0 8px;
+    font-size: 1.08rem;
+  }
+  .tool-seo-guide p {
+    margin: 0 0 12px;
+  }
+  .tool-seo-guide ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+  }
+  .tool-seo-guide li {
+    margin-bottom: 8px;
+  }
+  .tool-seo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  @media (max-width: 760px) {
+    .tool-seo-guide {
+      padding: 20px 18px;
+    }
+    .tool-seo-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .tool-seo-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(232, 93, 144, 0.05);
+    border: 1px solid rgba(232, 93, 144, 0.16);
+  }
+  .tool-seo-box strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pixel Art Nearest Neighbor Resizer & Online Export Tool",
+  "url": "https://pixeldango.com/pixel-resizer/",
+  "description": "Free browser-based nearest neighbor pixel art resizer and PNG exporter. Upscale 16x16 or 32x32 sprites by 2x, 4x, 8x, or 16x without blurring, compare smooth vs crisp, and download lossless PNGs.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pixel Dango",
+    "url": "https://pixeldango.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does pixel art look blurry even when I resize it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most image editors and online resizers default to bilinear or bicubic interpolation, which blends neighboring pixels together to smooth out edges. Nearest Neighbor interpolation copies exact pixel blocks without blending—and using an integer multiplier like 4x, 8x, or 16x keeps every pixel square and uniform."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I export pixel art at 1x or upscale it first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep sprites at 1x native resolution (such as 16x16 or 32x32) when importing into game engines like Godot, Unity, or RPG Maker. Upscale by 8x or 16x into a lossless PNG before posting on X, Discord, blogs, or storefronts so platforms do not stretch or blur tiny thumbnails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I avoid Nearest Neighbor resizing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid Nearest Neighbor on real-world photographs, scanned artwork, or soft painted gradients. Because it does not blend colors between pixels, enlarging or shrinking a photo with Nearest Neighbor introduces harsh jagged edges and aliasing."
+      }
+    }
+  ]
+}
+</script>
+{{ end }}
+{{ define "content" }}
+{{ partial "tool-embed.html" (dict "id" "pixel-resizer-frame" "tool" "pixel-resizer" "height" 760 "title" "Pixel Art Nearest Neighbor Resizer") }}
+
+<section class="tool-seo-guide" aria-label="Pixel Art Nearest Neighbor Export Guide">
+  <h1>Pixel Art Nearest Neighbor Resizer &amp; Online Export Guide</h1>
+  <p>
+    Standard image resizers are built for photographs, so they default to <strong>bilinear</strong> or <strong>bicubic</strong> smoothing. When you drop a <code>16×16</code> or <code>32×32</code> game sprite into a normal resizer, those algorithms average adjacent colors together and turn sharp edges into muddy halos. This free online <strong>nearest neighbor resize</strong> tool turns off browser Canvas smoothing (<code>imageSmoothingEnabled = false</code>) so every single pixel scales into an exact, razor-sharp block.
+  </p>
+
+  <div class="tool-seo-grid">
+    <div class="tool-seo-box">
+      <strong>1× Native Export (For Game Engines)</strong>
+      Keep your source art at <code>1×</code> (<code>16×16</code>, <code>32×32</code>, or <code>64×64</code>) when importing sprites into Godot, Unity, GameMaker, or RPG Maker. Game engines handle camera zoom and pixel-perfect snapping inside the viewport.
+    </div>
+    <div class="tool-seo-box">
+      <strong>4× / 8× / 16× Integer Export (For Web &amp; Social)</strong>
+      Before uploading pixel art to X (Twitter), Discord, itch.io, or a blog, upscale it to <code>256×256</code> or <code>512×512</code> as a lossless PNG. Use a solid background option if a platform compresses transparent PNGs into messy artifacts.
+    </div>
+  </div>
+
+  <h3>Why Pixel Art Still Blurs (And How to Fix It)</h3>
+  <ul>
+    <li><strong>Non-integer dimensions:</strong> Scaling a <code>32×32</code> sprite to <code>100×100</code> forces a <code>3.125×</code> ratio—meaning some pixels become 3px wide while others become 4px wide. Always stick to integer multiples (<code>2×</code>, <code>4×</code>, <code>8×</code>, <code>16×</code>) for uniform squares.</li>
+    <li><strong>Browser CSS interpolation:</strong> Even a crisp PNG will look soft on a website if the browser stretches it with default smoothing. Adding <code>image-rendering: pixelated;</code> keeps upscaled pixel art sharp in HTML.</li>
+    <li><strong>Image-to-pixel vs. pure upscaling:</strong> This tool preserves an existing pixel grid cleanly without altering your colors. If you want to draw or generate <code>16×16</code> and <code>32×32</code> food sprites from scratch, try the <a href="/pixel-dango/">Pixel Dango Maker</a>, or check out our <a href="/generator/">pure-code Anime Avatar Generator</a>.</li>
+  </ul>
+
+  <h3>When to Use Nearest Neighbor vs. Smooth Resizing</h3>
+  <p>
+    Use <strong>Nearest Neighbor</strong> for pixel art, retro game tilesets, UI icons, voxel textures, and QR codes where hard pixel boundaries matter. Avoid it for real-world photos, soft painted illustrations, or shrinking high-resolution images down—in those cases, smooth bilinear or bicubic filtering prevents jagged stair-stepping. Want the desktop software checklist for Aseprite, Photoshop, and GIMP too? Read our full <a href="/posts/pixel-art-nearest-neighbor-export.html/">Pixel Art Nearest Neighbor Export Guide</a>.
+  </p>
+</section>
+{{ end }}

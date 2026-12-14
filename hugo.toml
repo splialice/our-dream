@@ -122,6 +122,14 @@ hasCJKLanguage = true                      # 启用中日韩语言支持，优�
     [menu.main.params]
       icon = "/img/icons/zhuangbei.svg"
 
+  [[menu.main]]
+    name = "Pixel Resizer"
+    url = "/pixel-resizer/"
+    weight = 3
+    parent = "tools"
+    [menu.main.params]
+      icon = "/img/icons/zhuangbei.svg"
+
   # 生活菜单（一级菜单，包含二级菜单）
 #   [[menu.main]]
 #     name = "Life"
