@@ -130,10 +130,15 @@
 {{ partial "tool-embed.html" (dict "id" "pixel-resizer-frame" "tool" "pixel-resizer" "height" 760 "title" "Pixel Art Nearest Neighbor Resizer") }}
 
 <section class="tool-seo-guide" aria-label="Pixel Art Nearest Neighbor Export Guide">
-  <h1>Pixel Art Nearest Neighbor Resizer &amp; Online Export Guide</h1>
+  <h1>Resize Pixel Art Without Blur — Free Nearest Neighbor Resizer</h1>
   <p>
-    Standard image resizers are built for photographs, so they default to <strong>bilinear</strong> or <strong>bicubic</strong> smoothing. When you drop a <code>16×16</code> or <code>32×32</code> game sprite into a normal resizer, those algorithms average adjacent colors together and turn sharp edges into muddy halos. This free online <strong>nearest neighbor resize</strong> tool turns off browser Canvas smoothing (<code>imageSmoothingEnabled = false</code>) so every single pixel scales into an exact, razor-sharp block.
+    Standard image resizers are built for photographs, so they default to <strong>bilinear</strong> or <strong>bicubic</strong> smoothing. When you drop a <code>16×16</code> or <code>32×32</code> game sprite into a normal resizer, those algorithms average adjacent colors together and turn sharp edges into muddy halos. This free online tool turns off browser Canvas smoothing (<code>imageSmoothingEnabled = false</code>) so every single pixel scales into an exact, razor-sharp block.
   </p>
+
+  <figure style="margin: 18px 0 20px;">
+    <img src="/img/editorial/pixel-resizer-blur-vs-crisp.webp" alt="Side-by-side comparison of a 32x32 pixel sprite resized with blurry bilinear smoothing versus sharp 8x Nearest Neighbor scaling" style="width: 100%; height: auto; border-radius: 12px; display: block;" loading="lazy">
+    <figcaption style="margin-top: 8px; font-size: 0.9rem; opacity: 0.8;">Left: default bilinear smoothing blends edges into fuzzy halos. Right: 8× Nearest Neighbor integer scaling keeps every square pixel crisp.</figcaption>
+  </figure>
 
   <div class="tool-seo-grid">
     <div class="tool-seo-box">
@@ -155,7 +160,7 @@
 
   <h3>When to Use Nearest Neighbor vs. Smooth Resizing</h3>
   <p>
-    Use <strong>Nearest Neighbor</strong> for pixel art, retro game tilesets, UI icons, voxel textures, and QR codes where hard pixel boundaries matter. Avoid it for real-world photos, soft painted illustrations, or shrinking high-resolution images down—in those cases, smooth bilinear or bicubic filtering prevents jagged stair-stepping. Want the desktop software checklist for Aseprite, Photoshop, and GIMP too? Read our full <a href="/posts/pixel-art-nearest-neighbor-export.html/">Pixel Art Nearest Neighbor Export Guide</a>.
+    Use <strong>Nearest Neighbor</strong> for pixel art, retro game tilesets, UI icons, voxel textures, and QR codes where hard pixel boundaries matter. Avoid it for real-world photos, soft painted illustrations, or shrinking high-resolution images down—in those cases, smooth bilinear or bicubic filtering prevents jagged stair-stepping. Want more detail? Read our <a href="/posts/pixel-art-nearest-neighbor-export.html/">Pixel Art Nearest Neighbor Export Guide</a>, fix blurry uploads with our <a href="/posts/why-pixel-art-looks-blurry-on-discord.html/">Discord Pixel Art Size Table</a>, or compare canvas sizes in <a href="/posts/16x16-vs-32x32-pixel-art.html/">16×16 vs 32×32 Pixel Art</a>.
   </p>
 </section>
 {{ end }}
