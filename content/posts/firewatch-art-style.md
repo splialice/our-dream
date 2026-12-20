@@ -1,16 +1,16 @@
 ---
-title: "What Is the Firewatch Art Style? Bold Shapes, Real Places, and a Colour Script"
+title: "Firewatch Art Style: How Jane Ng Built a Whole Forest From 23 Trees"
 slug: "firewatch-art-style"
 date: 2026-11-17
 draft: false
 author: "Pixel Dango"
-description: "What is the Firewatch art style? Bold shapes, distinct colour layers, real-world references and a small set of hand-made trees, explained from Jane Ng's talks and interviews."
+description: "How Firewatch got its poster-like look: bold shapes, story-driven colour layers, Olly Moss's key art, and Jane Ng's 23 hand-made trees—from GDC talks and interviews."
 summary: "A poster as the goal, a colour script as the structure, and 23 trees for the whole forest."
 tags: ["Game art direction", "Colour script"]
 categories: ["Game history"]
 cover: "/img/covers/firewatch-art-style.webp"
 comments: true
-lastmod: 2026-11-18T11:45:00+08:00
+lastmod: 2026-12-20T12:12:00+08:00
 primary_keyword: "firewatch art style"
 primary_question: "What is the Firewatch art style, and how was its look built?"
 answer: "Firewatch's style is not presented in these sources as a single official name. Lead artist Jane Ng described bold, flat shapes and distinct colour layers, then said the world had to feel real so the player could feel physically connected to Henry. The team treated Olly Moss's key art as the goal, used a colour script tied to story beats, and built the forest from a small set of hand-made trees."
