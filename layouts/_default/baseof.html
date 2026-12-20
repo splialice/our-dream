@@ -67,12 +67,15 @@
       <link rel="stylesheet" href="{{ .RelPermalink }}">
     {{ end }}
     {{ end }}
-    <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free/css/all.min.css">
+    <link rel="preload" href="https://unpkg.com/@fortawesome/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free/css/all.min.css"></noscript>
 
-    {{/* KaTeX 支持（用于渲染正文里的 `$...$` / `$$...$$` 行内/行间公式） */}}
+    {{/* KaTeX 按需加载：仅当页面 frontmatter 设置 math: true 时输出，避免全站弱网阻塞 */}}
+    {{ if .Params.math }}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    {{ end }}
     
     {{/* 自定义字体加载 */}}
     {{ if and .Site.Params.font.enable (eq .Site.Params.font.type "online") .Site.Params.font.onlineUrl }}
