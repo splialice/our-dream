@@ -53,14 +53,14 @@
 
       {{ if $dataStatsConfig.showTagsCount | default true }}
       <div class="data-stats-item">
-        <div class="data-stats-label">标签数量</div>
+        <div class="data-stats-label">Tags</div>
         <div class="data-stats-value">{{ len .Site.Taxonomies.tags }}</div>
       </div>
       {{ end }}
 
       {{ if $dataStatsConfig.showCategoriesCount | default true }}
       <div class="data-stats-item">
-        <div class="data-stats-label">分类数量</div>
+        <div class="data-stats-label">Categories</div>
         <div class="data-stats-value">{{ len .Site.Taxonomies.categories }}</div>
       </div>
       {{ end }}

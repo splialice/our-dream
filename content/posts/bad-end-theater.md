@@ -26,7 +26,7 @@ Right below the four silhouettes sits the actual engine of the game: a little ro
 
 ![Bad End Theater stage select screen showing Hero, Maiden, Underling, and Overlord with toggleable trait checkboxes and a 5/41 ending counter](/img/editorial/bad-end-theater-traits.webp)
 
-It is dangerously easy to make a mess with those switches. Toggle the Underling to `disloyal` while you play the Overlord, and the exact same hallway walk ends with a knife between your shoulder blades. Leave the Overlord `antisocial` while you play the Underling, and suddenly you are stuck in the dark listening to your boss rattle a jammed door from the other side.
+It is dangerously easy to make a mess with those switches. In one run, you play as the Overlord and toggle the Underling to `disloyal`—and your quiet castle stroll ends with a knife between your shoulder blades. Switch seats to play as the Underling on the next run while leaving the Overlord `antisocial`, and you both end up locked in a pitch-black room together while your boss rattles a jammed door that won't budge.
 
 ![Underling sitting trapped in a dark cyan room in Bad End Theater](/img/editorial/bad-end-theater-underling.webp)
 

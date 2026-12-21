@@ -41,12 +41,12 @@
     "
     {{ end }}
   >
-    <h3 class="aside-title"><i class="fas fa-list"></i> 目录</h3>
+    <h3 class="aside-title"><i class="fas fa-list"></i> Contents</h3>
     <div class="toc-content">
         {{ if gt (len .TableOfContents) 32 }}
             {{ .TableOfContents | safeHTML }}
         {{ else }}
-            <div class="toc-empty">此文章暂无目录内容</div>
+            <div class="toc-empty">No headings in this post</div>
         {{ end }}
     </div>
   </div>
