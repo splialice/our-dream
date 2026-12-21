@@ -30,7 +30,7 @@ It is dangerously easy to make a mess with those switches. Toggle the Underling 
 
 ![Underling sitting trapped in a dark cyan room in Bad End Theater](/img/editorial/bad-end-theater-underling.webp)
 
-Honestly, the anxious little Underling ended up being my favorite of the four. That deadpan line—`"you hear the overlord trying to get the door open to no avail. you're both trapped."`—made me laugh out loud before I felt mildly terrible for putting him there. It is a weird sensation for a visual novel: you stop protecting a "golden save" and start breaking friendships on purpose just to see what goes wrong next.
+Honestly, the anxious little Underling ended up being my favorite of the four—he spends half his route terrified out of his mind, still pathetically worried about whether his boss is mad at him while both of them are stuck behind a locked door. That deadpan line—`"you hear the overlord trying to get the door open to no avail. you're both trapped."`—made me laugh out loud before I felt mildly terrible for putting him there. It is a weird sensation for a visual novel: you stop protecting a "golden save" and start breaking friendships on purpose just to see what goes wrong next.
 
 ## Why each character only gets one color ramp
 
@@ -46,8 +46,8 @@ Notice how hard that tint works emotionally. In that jammed-door scene, the cold
 
 For the first hour, it feels like a cruel, brisk comedy about watching four pixel kids trip over each other across **41 bad endings**. You flip a switch, laugh at the disaster, learn one tiny detail from another perspective, and jump back in.
 
-Then you stop blaming the cast and start looking at **Tragedy**, the masked playwright pulling the strings behind the curtain. Collecting those awful outcomes stops feeling like a checklist once you realize why the stage keeps resetting in the first place. When the game finally lets you push back against the script—much like the meta-dialogue tug-of-war in [Slay the Princess](/posts/slay-the-princess.html/)—the whole joke softens into something unexpectedly tender.
+Then you stop blaming the cast and start looking at **Tragedy**, the masked playwright pulling the strings behind the curtain. Collecting those awful outcomes stops feeling like a checklist once you realize why the stage keeps resetting in the first place. When the game finally lets you push back against the script, the whole joke softens before you notice it happening.
 
-I closed the window after the final ending and just sat there for a second. Turns out the playwright rooting for everybody to suffer was the loneliest character in the theater.
+I closed the window after the final ending and just sat there for a second—weirdly reluctant to leave that annoying little playwright sitting alone in an empty theater.
 
-*Bad End Theater* first released on PC (**October 26, 2021**), with mobile following in February 2022 and console ports on **July 10, 2025** (published by Serenity Forge). It is on [Steam](https://store.steampowered.com/app/1764390/BAD_END_THEATER/) if you ever feel like spending an evening apologizing to four tiny pixels.
+NomnomNami put *Bad End Theater* out on PC back on October 26, 2021 (with mobile in February 2022 and consoles on July 10, 2025 via Serenity Forge), and it's on [Steam](https://store.steampowered.com/app/1764390/BAD_END_THEATER/) whenever you feel like spending an evening apologizing to four tiny pixels.
