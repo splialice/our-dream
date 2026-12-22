@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hue Shifting Pixel Art Generator — Pixel Dango</title>
+  <meta name="description" content="Free browser-based hue shifting pixel art palette generator. Preview value-only vs. hue-shifted shading live on a 24x24 pixel orb, copy HEX ramps, and export 1x palette PNGs." />
+  <link rel="canonical" href="https://pixeldango.com/tools/hue-shifter/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hue Shifting Pixel Art Generator — Pixel Dango" />
+  <meta property="og:description" content="Free browser-based hue shifting pixel art palette generator. Preview value-only vs. hue-shifted shading live on a 24x24 pixel orb, copy HEX ramps, and export 1x palette PNGs." />
+  <meta property="og:url" content="https://pixeldango.com/tools/hue-shifter/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hue Shifting Pixel Art Generator — Pixel Dango" />
+  <meta name="twitter:description" content="Free browser-based hue shifting pixel art palette generator. Preview value-only vs. hue-shifted shading live on a 24x24 pixel orb, copy HEX ramps, and export 1x palette PNGs." />
+  <link rel="stylesheet" href="css/style.css?v=20261222a" />
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body>
+  <main class="hs-shell">
+    <header class="hs-head">
+      <div>
+        <div class="hs-title">Hue Shifting Palette Generator</div>
+        <div class="hs-sub">Pick a base color, shift highlights &amp; shadows, and compare against flat value shading live.</div>
+      </div>
+      <div class="hs-presets" aria-label="Color presets">
+        <button type="button" class="preset-chip" data-hex="#e05666" title="Ruby Red"><span style="background:#e05666"></span>Red</button>
+        <button type="button" class="preset-chip" data-hex="#52b86a" title="Leaf Green"><span style="background:#52b86a"></span>Green</button>
+        <button type="button" class="preset-chip" data-hex="#4b9be8" title="Sky Blue"><span style="background:#4b9be8"></span>Blue</button>
+        <button type="button" class="preset-chip" data-hex="#f0b849" title="Gold Coin"><span style="background:#f0b849"></span>Gold</button>
+        <button type="button" class="preset-chip" data-hex="#f294b4" title="Dango Pink"><span style="background:#f294b4"></span>Pink</button>
+        <button type="button" class="preset-chip" data-hex="#7e889c" title="Stone Gray"><span style="background:#7e889c"></span>Stone</button>
+      </div>
+    </header>
+
+    <section class="hs-controls">
+      <label class="ctrl-group">
+        <span>Base Color</span>
+        <div class="color-input-row">
+          <input id="baseColor" type="color" value="#e05666" aria-label="Base color picker" />
+          <input id="hexInput" type="text" value="#e05666" maxlength="7" spellcheck="false" aria-label="Hex color code" />
+        </div>
+      </label>
+
+      <label class="ctrl-group">
+        <span>Ramp Steps</span>
+        <div class="seg-row" role="group" aria-label="Ramp steps">
+          <button type="button" class="seg-btn" data-steps="3">3</button>
+          <button type="button" class="seg-btn active" data-steps="5">5</button>
+          <button type="button" class="seg-btn" data-steps="7">7</button>
+        </div>
+      </label>
+
+      <label class="ctrl-group">
+        <span>Hue Shift</span>
+        <div class="seg-row" role="group" aria-label="Hue shift strength">
+          <button type="button" class="seg-btn" data-shift="10">Subtle (10°)</button>
+          <button type="button" class="seg-btn active" data-shift="18">Classic (18°)</button>
+          <button type="button" class="seg-btn" data-shift="28">Bold (28°)</button>
+        </div>
+      </label>
+
+      <label class="ctrl-group">
+        <span>Light Temperature</span>
+        <div class="seg-row" role="group" aria-label="Lighting temperature">
+          <button type="button" class="seg-btn active" data-mood="warm-light">Warm Light</button>
+          <button type="button" class="seg-btn" data-mood="cool-light">Cool Light</button>
+        </div>
+      </label>
+    </section>
+
+    <section class="hs-workspace">
+      <div class="ramp-panel">
+        <div class="panel-label">
+          <strong>Hue-Shifted Ramp</strong>
+          <span>Click any swatch to copy HEX</span>
+        </div>
+        <div id="swatchRow" class="swatch-row"></div>
+
+        <div class="panel-label muted-label">
+          <strong>Value-Only Ramp (No Hue Shift)</strong>
+          <span>For comparison</span>
+        </div>
+        <div id="flatRow" class="swatch-row swatch-row-mini"></div>
+
+        <div class="action-bar">
+          <button type="button" id="copyHexBtn" class="act-btn primary">Copy HEX List</button>
+          <button type="button" id="copyCssBtn" class="act-btn">Copy CSS Vars</button>
+          <button type="button" id="downloadPngBtn" class="act-btn">Download 1× Palette PNG</button>
+          <span id="statusMsg" class="status-msg" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-card">
+          <canvas id="orbFlat" width="168" height="168"></canvas>
+          <div class="preview-cap">Value-Only</div>
+          <div class="preview-note">Same hue, feels flatter</div>
+        </div>
+        <div class="preview-card highlight">
+          <canvas id="orbShift" width="168" height="168"></canvas>
+          <div class="preview-cap">Hue-Shifted</div>
+          <div class="preview-note">Richer light &amp; shadow</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/app.js?v=20261222a"></script>
+</body>
+</html>

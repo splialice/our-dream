@@ -1,0 +1,161 @@
+{{ define "head" }}
+<style>
+  .tool-seo-guide {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 28px 32px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(140, 110, 125, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(24, 18, 28, 0.05);
+    color: #2a2126;
+    line-height: 1.72;
+  }
+  html[data-theme="dark"] .tool-seo-guide {
+    background: #1e222d;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e5e7eb;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  html[data-theme="dark"] .tool-seo-guide h1,
+  html[data-theme="dark"] .tool-seo-guide h3,
+  html[data-theme="dark"] .tool-seo-guide strong {
+    color: #f9fafb;
+  }
+  html[data-theme="dark"] .tool-seo-guide .tool-seo-box {
+    background: rgba(232, 93, 144, 0.12);
+    border-color: rgba(232, 93, 144, 0.28);
+  }
+  .tool-seo-guide h1 {
+    margin: 0 0 12px;
+    font-size: 1.42rem;
+    line-height: 1.35;
+  }
+  .tool-seo-guide h3 {
+    margin: 22px 0 8px;
+    font-size: 1.08rem;
+  }
+  .tool-seo-guide p {
+    margin: 0 0 12px;
+  }
+  .tool-seo-guide ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+  }
+  .tool-seo-guide li {
+    margin-bottom: 8px;
+  }
+  .tool-seo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  @media (max-width: 760px) {
+    .tool-seo-guide {
+      padding: 20px 18px;
+    }
+    .tool-seo-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .tool-seo-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(232, 93, 144, 0.05);
+    border: 1px solid rgba(232, 93, 144, 0.16);
+  }
+  .tool-seo-box strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hue Shifting Pixel Art Generator",
+  "url": "https://pixeldango.com/hue-shifter/",
+  "description": "Free browser-based hue shifting pixel art palette generator. Preview flat value shading vs. hue-shifted shading live on a 24x24 pixel orb and export 1x PNG palettes.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pixel Dango",
+    "url": "https://pixeldango.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is hue shifting in pixel art?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hue shifting means nudging the color hue along the color wheel as you move into highlights and shadows, rather than only making a single hue lighter or darker. Under warm daylight, highlights shift slightly toward yellow while shadows shift toward cool blue or purple."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does shading pixel art with only black and white look muddy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Purely raising brightness makes reds look chalky pink and yellows look pale, while purely darkening makes colors feel flat and lifeless. Shifting the hue slightly toward cool shadows and warm highlights mimics how real light scatters across surfaces."
+      }
+    }
+  ]
+}
+</script>
+{{ end }}
+{{ define "content" }}
+{{ partial "tool-embed.html" (dict "id" "hue-shifter-frame" "tool" "hue-shifter" "height" 560 "title" "Hue Shifting Pixel Art Generator") }}
+
+<section class="tool-seo-guide" aria-label="Hue Shifting Pixel Art Guide">
+  <h1>Hue Shifting Pixel Art Generator &amp; Shading Guide</h1>
+  <p>
+    Pick a bright red, drag the slider straight down toward black for the shadow, drag it straight up toward white for the highlight, and drop it onto a sprite—and somehow the whole thing still looks like dull plastic. That flatness is usually what sends people looking for <strong>hue shifting pixel art</strong>.
+  </p>
+  <p>
+    Instead of keeping your color locked in one vertical column, nudging the hue slightly along the wheel as a surface gets brighter or darker mimics how real sunlight and sky shadows behave. Warm light pulls highlights toward yellow; cool ambient shade pulls shadows toward blue or purple.
+  </p>
+
+  <figure style="margin: 18px 0 20px;">
+    <img src="/img/editorial/hue-shifting-three-mistakes.webp" alt="Three 24x24 pixel orbs comparing flat value-only shading, balanced hue shifting, and over-shifted rainbow colors" style="width: 100%; height: auto; border-radius: 12px; display: block;" loading="lazy">
+    <figcaption style="margin-top: 8px; font-size: 0.9rem; opacity: 0.8;">Left: value-only shading looks chalky and flat. Center: 15°–20° hue shift warms the highlight and cools the shadow. Right: pushing the hue too far per step turns one material into a rainbow.</figcaption>
+  </figure>
+
+  <div class="tool-seo-grid">
+    <div class="tool-seo-box">
+      <strong>Warm Light (Daylight Default)</strong>
+      Push highlights gently toward yellow (around <code>56°</code> on the wheel) and pull shadows toward cool indigo/purple (around <code>245°</code>). Works naturally for skin, grass, wood, stone, and daytime UI.
+    </div>
+    <div class="tool-seo-box">
+      <strong>Cool Light (Moonlight / Neon)</strong>
+      Flip the mood: nudge highlights toward cyan/ice blue and let shadows drift toward warm plum or deep magenta. Useful for night scenes, magic glows, and sci-fi sprites.
+    </div>
+  </div>
+
+  <h3>Three Common Hue Shifting Mistakes</h3>
+  <ul>
+    <li><strong>Shifting too far on small steps:</strong> Jumping 50° or 60° between adjacent shades makes a single red cape read like orange, pink, and blue stripes. Keep shifts gentle (10°–20° per step) unless you want a stylized rainbow look.</li>
+    <li><strong>Forgetting that brightness still does the heavy lifting:</strong> Hue shifting adds life, but clear value contrast (brightest light vs. deepest shadow) is still what makes a sprite readable at <code>1×</code>.</li>
+    <li><strong>Using it as an excuse to add too many colors:</strong> A tight 3-to-5 color ramp almost always reads cleaner on a <a href="/posts/16x16-vs-32x32-pixel-art.html/">16×16 or 32×32 canvas</a> than an eight-step gradient.</li>
+  </ul>
+
+  <h3>Pair Your Palette With Clean Exports</h3>
+  <p>
+    Once you download a <code>1×</code> palette PNG above, you can drop it straight into Aseprite or test your colors on a <a href="/pixel-dango/">16×16 or 32×32 Pixel Dango sprite</a>. If you want to blend two shades smoothly on wide skies, read our <a href="/posts/pixel-art-dithering.html/">Pixel Art Dithering Guide</a>, and always upscale finished sprites cleanly with our <a href="/pixel-resizer/">Nearest Neighbor Pixel Art Resizer</a>.
+  </p>
+</section>
+{{ end }}

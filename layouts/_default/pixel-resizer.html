@@ -155,7 +155,7 @@
   <ul>
     <li><strong>Non-integer dimensions:</strong> Scaling a <code>32×32</code> sprite to <code>100×100</code> forces a <code>3.125×</code> ratio—meaning some pixels become 3px wide while others become 4px wide. Always stick to integer multiples (<code>2×</code>, <code>4×</code>, <code>8×</code>, <code>16×</code>) for uniform squares.</li>
     <li><strong>Browser CSS interpolation:</strong> Even a crisp PNG will look soft on a website if the browser stretches it with default smoothing. Adding <code>image-rendering: pixelated;</code> keeps upscaled pixel art sharp in HTML.</li>
-    <li><strong>Image-to-pixel vs. pure upscaling:</strong> This tool preserves an existing pixel grid cleanly without altering your colors. If you want to draw or generate <code>16×16</code> and <code>32×32</code> food sprites from scratch, try the <a href="/pixel-dango/">Pixel Dango Maker</a>, or check out our <a href="/generator/">pure-code Anime Avatar Generator</a>.</li>
+    <li><strong>Image-to-pixel vs. pure upscaling:</strong> This tool preserves an existing pixel grid cleanly without altering your colors. If you want to draw <code>16×16</code> and <code>32×32</code> sprites, try the <a href="/pixel-dango/">Pixel Dango Maker</a>, build shading ramps with our <a href="/hue-shifter/">Hue Shifting Pixel Art Generator</a>, or check out our <a href="/generator/">pure-code Anime Avatar Generator</a>.</li>
   </ul>
 
   <h3>When to Use Nearest Neighbor vs. Smooth Resizing</h3>
