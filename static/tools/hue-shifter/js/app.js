@@ -279,4 +279,10 @@
   });
 
   render();
+  window.__toolReady = true;
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'tool-ready' }, location.origin);
+    }
+  } catch (_) {}
 })();
