@@ -1,0 +1,185 @@
+{{ define "head" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pixel Art Outline Generator",
+  "url": "https://pixeldango.com/pixel-outline/",
+  "description": "Free browser-based pixel art outline generator. Upload 1x transparent sprites or test built-in samples, switch between no outline, solid black, colored, and selective (sel-out) outlines, toggle 4-way vs 8-way corners, and download crisp PNGs.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pixel Dango",
+    "url": "https://pixeldango.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should pixel art have outlines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use outlines on foreground characters, interactive items, and UI icons that need to pop off busy backgrounds. Skip outlines on background tiles, distant scenery, or tiny 8x8 sprites where a 1px border eats too much interior room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is selective outlining (sel-out) in pixel art?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Selective outlining (sel-out) replaces a single flat black border with darker, hue-shifted versions of each adjacent fill color—making lit edges softer while keeping shadow edges strong."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between 4-way and 8-way pixel art outlines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 4-way outline only checks up, down, left, and right neighbors, leaving clean diagonal curves. An 8-way outline also fills diagonal corners, creating a thicker, boxier silhouette."
+      }
+    }
+  ]
+}
+</script>
+{{ end }}
+{{ define "content" }}
+{{ partial "tool-embed.html" (dict "id" "pixel-outline-frame" "tool" "pixel-outline" "height" 740 "title" "Pixel Art Outline Generator") }}
+
+<style>
+  .tool-seo-guide {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 28px 32px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(140, 110, 125, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(24, 18, 28, 0.05);
+    color: #2a2126;
+    line-height: 1.75;
+  }
+  html[data-theme="dark"] .tool-seo-guide {
+    background: #1e222d;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e5e7eb;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  html[data-theme="dark"] .tool-seo-guide h1,
+  html[data-theme="dark"] .tool-seo-guide h2,
+  html[data-theme="dark"] .tool-seo-guide h3,
+  html[data-theme="dark"] .tool-seo-guide strong {
+    color: #f9fafb;
+  }
+  html[data-theme="dark"] .tool-seo-guide .tool-seo-box {
+    background: rgba(232, 93, 144, 0.12);
+    border-color: rgba(232, 93, 144, 0.28);
+  }
+  .tool-seo-guide h1 { margin: 0 0 12px; font-size: 1.44rem; line-height: 1.35; }
+  .tool-seo-guide h2 { margin: 26px 0 10px; font-size: 1.2rem; }
+  .tool-seo-guide h3 { margin: 20px 0 8px; font-size: 1.05rem; }
+  .tool-seo-guide p { margin: 0 0 13px; }
+  .tool-seo-guide ul { margin: 0 0 14px; padding-left: 20px; }
+  .tool-seo-guide li { margin-bottom: 8px; }
+  .tool-seo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+  @media (max-width: 760px) {
+    .tool-seo-guide { padding: 20px 18px; }
+    .tool-seo-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  .tool-seo-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(232, 93, 144, 0.05);
+    border: 1px solid rgba(232, 93, 144, 0.16);
+  }
+  .tool-seo-box strong { display: block; margin-bottom: 4px; }
+</style>
+<section class="tool-seo-guide" aria-label="Pixel Art Outlines Guide">
+  <h1>Pixel Art Outlines: Solid Black, Colored, Sel-Out &amp; When to Skip Them</h1>
+  <p>
+    You finish shading a small character sprite, drop it onto a grass tile in your game engine, and suddenly the legs vanish into the dirt. So you wrap the whole thing in a thick black border—and now it pops off the screen, except it looks a bit like a sticker pasted onto the wrong game.
+  </p>
+  <p>
+    Choosing how to handle <strong>pixel art outlines</strong> is one of those quiet decisions that changes the feel of an entire project. An outline is not just a border around a drawing. It controls how fast a player spots a sprite in motion, how heavy or delicate a material feels, and how cleanly a small silhouette survives bright or dark backgrounds.
+  </p>
+
+  <figure style="margin: 18px 0 22px;">
+    <img src="/img/editorial/pixel-art-outline-styles.webp" alt="Four versions of the same 16x13 potion sprite showing No Outline, Solid Black Outline, Colored Tint Outline, and Selective Outline (Sel-Out)" style="width: 100%; height: auto; border-radius: 12px; display: block;" loading="lazy">
+    <figcaption style="margin-top: 8px; font-size: 0.9rem; opacity: 0.82;">The exact same 16×13 potion bottle with four outline treatments: no outline, solid black, a single tinted hue, and selective outlining (sel-out).</figcaption>
+  </figure>
+
+  <h2>Four Pixel Art Outline Styles (And What Each One Does)</h2>
+  <p>
+    Before picking a style for your whole game, look at what each approach actually trades away:
+  </p>
+
+  <div class="tool-seo-grid">
+    <div class="tool-seo-box">
+      <strong>1. No Outline (Lineless Pixel Art)</strong>
+      Edges rely purely on contrast between your sprite and the background. It feels soft, painterly, and natural—great for backgrounds, clouds, or games with tightly controlled palettes—but foreground characters can get lost over noisy terrain.
+    </div>
+    <div class="tool-seo-box">
+      <strong>2. Solid Black (or Near-Black) Outlines</strong>
+      The highest-contrast option. A dark, uniform border guarantees your sprite reads on grass, snow, or dark dungeons alike. The trade-off is weight: on pastel palettes or tiny sprites, pure black can feel harsh or boxy.
+    </div>
+    <div class="tool-seo-box">
+      <strong>3. Single Colored Outlines</strong>
+      Instead of pure <code>#000000</code>, the entire sprite shares one deep, tinted border—like dark plum, navy, or warm espresso. It keeps the crisp separation of a solid outline while tying the sprite into your lighting mood.
+    </div>
+    <div class="tool-seo-box">
+      <strong>4. Selective Outlining (Sel-Out)</strong>
+      Each border pixel samples the fill color next to it, darkening and shifting the hue slightly instead of using one flat ink color. Glass edges stay cool slate-blue, cork edges turn warm brown, and lit sides feel lighter than shadow sides.
+    </div>
+  </div>
+
+  <h2>Should Pixel Art Have Outlines at All?</h2>
+  <p>
+    Not everything in the same scene needs the same treatment. One of the cleanest ways to separate a game world without adding extra clutter is to reserve outlines for things the player can touch:
+  </p>
+  <ul>
+    <li><strong>Give outlines to interactive objects:</strong> Characters, enemies, projectiles, potions, and clickable UI icons benefit from clear separation so players never mistake a collectible for floor texture.</li>
+    <li><strong>Keep backgrounds lineless:</strong> Grass, bricks, water, and distant mountains almost always read calmer without heavy borders. When the background has no outlines and the hero has a crisp <code>1px</code> outline, your eye locks onto the playable layer instantly.</li>
+    <li><strong>Watch your canvas budget:</strong> Adding a <code>1px</code> border around a sprite adds 2 pixels to both width and height. On a <a href="/posts/16x16-vs-32x32-pixel-art.html/">16×16 vs. 32×32 canvas</a>, drawing the outline <em>inside</em> a tight <code>16×16</code> box can leave almost no room for facial features—so either draw the fill first and expand the canvas by <code>2px</code>, or switch up to <code>32×32</code>.</li>
+  </ul>
+
+  <h2>4-Way vs. 8-Way Outlines: Why Corners Look Clean or Blocky</h2>
+  <p>
+    If you have ever used an automatic outline tool and wondered why your smooth curved potion suddenly grew chunky square ears, the culprit is almost always <strong>8-way connectivity</strong>.
+  </p>
+  <p>
+    An outline algorithm checks neighboring pixels around transparent space. A <strong>4-way outline</strong> only checks north, south, east, and west. A <strong>8-way outline</strong> also checks the four diagonal corners, filling in an extra pixel on every stair-step. That extra dot doubles the visual thickness at every bend.
+  </p>
+
+  <figure style="margin: 18px 0 22px;">
+    <img src="/img/editorial/pixel-art-outline-4way-vs-8way.webp" alt="Side-by-side comparison of 4-way pixel art outline with clean curves versus 8-way outline with blocky diagonal corners" style="width: 100%; height: auto; border-radius: 12px; display: block;" loading="lazy">
+    <figcaption style="margin-top: 8px; font-size: 0.9rem; opacity: 0.82;">Left: 4-way outlining keeps diagonal curves light and clean. Right: 8-way outlining fills every corner, creating heavy L-shaped clusters.</figcaption>
+  </figure>
+
+  <p>
+    Most of the time, <strong>4-way</strong> is what you want for characters, items, and rounded props. Save <strong>8-way</strong> for bold UI badges, retro sticker effects, or thick comic borders where you intentionally want a heavy silhouette.
+  </p>
+
+  <h2>Three Quick Cleanup Habits After Generating an Outline</h2>
+  <ul>
+    <li><strong>Check against both light and dark backgrounds:</strong> A cool sel-out border that looks subtle on a medium slate floor might disappear against a midnight cave. Toggle the Checker, Dark, and Light previews in the tool above before exporting.</li>
+    <li><strong>Watch for stray orphan pixels:</strong> If your original sprite had a single isolated <code>1px</code> sparkle floating outside the body, an outline generator will wrap a little 5-pixel cross around it. Erase stray specks before outlining—or trim them in your editor afterward.</li>
+    <li><strong>Pair outline colors with hue shifting:</strong> Even on a single-color outline, nudging the ink slightly toward cool indigo or warm plum keeps shadows from feeling chalky. You can build matching shadow ramps with our <a href="/hue-shifter/">Hue Shifting Pixel Art Generator</a>, test softness with <a href="/posts/pixel-art-dithering.html/">restrained edge dithering</a>, or try hand-editing dots on a <a href="/pixel-dango/">16×16 / 32×32 Pixel Dango grid</a>.</li>
+  </ul>
+
+  <h3>Exporting Your Outlined Sprite Without Blur</h3>
+  <p>
+    If your sprite is heading into Godot, Unity, or GameMaker, download the <strong>1× Native</strong> PNG above so your engine handles pixel snapping cleanly. If you are posting your sprite on Discord, X, or a portfolio page, export at <strong>8×</strong>—or upscale any existing sprite by an integer multiple later using our <a href="/pixel-resizer/">Nearest Neighbor Pixel Art Resizer</a>.
+  </p>
+</section>
+{{ end }}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Art Outline Generator (Solid, Colored &amp; Sel-Out) — Pixel Dango</title>
+  <meta name="description" content="Free browser-based pixel art outline generator. Upload any 1x transparent sprite or test built-in samples, switch between solid, colored, and selective (sel-out) outlines, toggle 4-way vs 8-way corners, and export crisp PNGs." />
+  <link rel="canonical" href="https://pixeldango.com/tools/pixel-outline/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pixel Art Outline Generator (Solid, Colored &amp; Sel-Out) — Pixel Dango" />
+  <meta property="og:description" content="Free browser-based pixel art outline generator. Upload any 1x transparent sprite or test built-in samples, switch between solid, colored, and selective (sel-out) outlines, toggle 4-way vs 8-way corners, and export crisp PNGs." />
+  <meta property="og:url" content="https://pixeldango.com/tools/pixel-outline/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pixel Art Outline Generator (Solid, Colored &amp; Sel-Out) — Pixel Dango" />
+  <meta name="twitter:description" content="Free browser-based pixel art outline generator. Upload any 1x transparent sprite or test built-in samples, switch between solid, colored, and selective (sel-out) outlines, toggle 4-way vs 8-way corners, and export crisp PNGs." />
+  <link rel="stylesheet" href="css/style.css?v=20261223a" />
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body>
+  <main class="po-shell">
+    <header class="po-head">
+      <div>
+        <div class="po-title">Pixel Art Outline Generator</div>
+        <div class="po-sub">Add crisp solid, colored, or selective (sel-out) outlines to any 1× sprite—no login, runs locally.</div>
+      </div>
+      <div class="po-samples" aria-label="Sample sprites">
+        <span class="sample-label">Try sample:</span>
+        <button type="button" class="sample-btn active" data-sample="potion">Potion</button>
+        <button type="button" class="sample-btn" data-sample="sword">Sword</button>
+        <button type="button" class="sample-btn" data-sample="dango">Dango</button>
+        <button type="button" class="sample-btn" data-sample="slime">Slime</button>
+        <label class="upload-btn">
+          Upload PNG
+          <input id="fileInput" type="file" accept="image/png,image/webp,image/gif" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section class="po-controls">
+      <div class="ctrl-card">
+        <span>Outline Style</span>
+        <div class="seg-row" role="group" aria-label="Outline style">
+          <button type="button" class="seg-btn" data-style="none">None</button>
+          <button type="button" class="seg-btn" data-style="solid">Solid</button>
+          <button type="button" class="seg-btn" data-style="colored">Colored</button>
+          <button type="button" class="seg-btn active" data-style="selout">Sel-Out</button>
+        </div>
+      </div>
+
+      <div class="ctrl-card">
+        <span>Corner Rule</span>
+        <div class="seg-row" role="group" aria-label="Corner connectivity">
+          <button type="button" class="seg-btn active" data-conn="4">4-Way (Clean)</button>
+          <button type="button" class="seg-btn" data-conn="8">8-Way (Thick)</button>
+        </div>
+      </div>
+
+      <div class="ctrl-card">
+        <span>Outline Color / Shade</span>
+        <div class="color-row">
+          <input id="outlineColor" type="color" value="#1e1828" aria-label="Outline color picker" />
+          <label class="depth-wrap">
+            <small id="depthLabel">Darken: 58%</small>
+            <input id="selDepth" type="range" min="25" max="82" value="58" aria-label="Selective outline darkness" />
+          </label>
+        </div>
+      </div>
+
+      <div class="ctrl-card">
+        <span>Preview Background</span>
+        <div class="seg-row" role="group" aria-label="Preview background">
+          <button type="button" class="seg-btn active" data-bg="checker">Checker</button>
+          <button type="button" class="seg-btn" data-bg="dark">Dark</button>
+          <button type="button" class="seg-btn" data-bg="light">Light</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="po-workspace">
+      <div class="canvas-card">
+        <div class="canvas-head">
+          <strong>Original (No Outline)</strong>
+          <span id="origDims">20 × 20 px</span>
+        </div>
+        <div class="stage checker" id="stageOrig">
+          <canvas id="origCanvas" width="240" height="240"></canvas>
+        </div>
+      </div>
+
+      <div class="canvas-card highlight">
+        <div class="canvas-head">
+          <strong id="outTitle">Selective Outline (Sel-Out · 4-Way)</strong>
+          <span id="outDims">22 × 22 px</span>
+        </div>
+        <div class="stage checker" id="stageOut">
+          <canvas id="outCanvas" width="240" height="240"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="po-footer">
+      <div class="export-group">
+        <span>Export Scale:</span>
+        <button type="button" class="seg-btn active" data-scale="1">1× Native</button>
+        <button type="button" class="seg-btn" data-scale="4">4×</button>
+        <button type="button" class="seg-btn" data-scale="8">8×</button>
+      </div>
+      <div class="export-actions">
+        <button type="button" id="downloadBtn" class="dl-btn">Download Outlined PNG</button>
+        <span id="statusMsg" class="status-msg" role="status" aria-live="polite"></span>
+      </div>
+    </footer>
+  </main>
+  <script src="js/app.js?v=20261223a"></script>
+</body>
+</html>
