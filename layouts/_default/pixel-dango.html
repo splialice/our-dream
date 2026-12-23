@@ -1,77 +1,4 @@
 {{ define "head" }}
-<style>
-  .dango-seo-guide {
-    max-width: 1120px;
-    margin: 24px auto 0;
-    padding: 28px 32px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(140, 110, 125, 0.16);
-    border-radius: 18px;
-    box-shadow: 0 8px 28px rgba(24, 18, 28, 0.05);
-    color: #2a2126;
-    line-height: 1.72;
-  }
-  html[data-theme="dark"] .dango-seo-guide {
-    background: #1e222d;
-    border-color: rgba(255, 255, 255, 0.12);
-    color: #e5e7eb;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-  }
-  html[data-theme="dark"] .dango-seo-guide h1,
-  html[data-theme="dark"] .dango-seo-guide strong {
-    color: #f9fafb;
-  }
-  .dango-seo-guide h1 {
-    margin: 0 0 10px;
-    font-size: 1.42rem;
-    line-height: 1.35;
-  }
-  .dango-seo-guide p {
-    margin: 0 0 14px;
-  }
-  .dango-sample-wrap {
-    margin: 16px 0 18px;
-    text-align: center;
-  }
-  .dango-sample-wrap img {
-    width: 100%;
-    max-width: 680px;
-    height: auto;
-    border-radius: 12px;
-    display: block;
-    margin: 0 auto 10px;
-  }
-  .dango-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 10px;
-  }
-  .dango-btn {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 10px;
-    background: #e85d90;
-    color: #fff !important;
-    font-weight: 600;
-    font-size: 0.92rem;
-    text-decoration: none;
-  }
-  .dango-btn.alt {
-    background: rgba(232, 93, 144, 0.12);
-    color: #c93d72 !important;
-    border: 1px solid rgba(232, 93, 144, 0.32);
-  }
-  html[data-theme="dark"] .dango-btn.alt {
-    color: #f9a8c9 !important;
-  }
-  @media (max-width: 760px) {
-    .dango-seo-guide {
-      padding: 20px 18px;
-    }
-  }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,6 +26,38 @@
 {{ define "content" }}
 {{ partial "tool-embed.html" (dict "id" "pixel-dango-frame" "tool" "pixel-dango" "height" 820 "title" "Pixel Dango") }}
 
+<style>
+  .dango-seo-guide {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 28px 32px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(140, 110, 125, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(24, 18, 28, 0.05);
+    color: #2a2126;
+    line-height: 1.72;
+  }
+  html[data-theme="dark"] .dango-seo-guide {
+    background: #1e222d;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #e5e7eb;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  html[data-theme="dark"] .dango-seo-guide h1,
+  html[data-theme="dark"] .dango-seo-guide strong {
+    color: #f9fafb;
+  }
+  .dango-seo-guide h1 { margin: 0 0 10px; font-size: 1.42rem; line-height: 1.35; }
+  .dango-seo-guide p { margin: 0 0 14px; }
+  .dango-sample-wrap { margin: 16px 0 18px; text-align: center; }
+  .dango-sample-wrap img { width: 100%; max-width: 680px; height: auto; border-radius: 12px; display: block; margin: 0 auto 10px; }
+  .dango-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 10px; }
+  .dango-btn { display: inline-block; padding: 8px 16px; border-radius: 10px; background: #e85d90; color: #fff !important; font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+  .dango-btn.alt { background: rgba(232, 93, 144, 0.12); color: #c93d72 !important; border: 1px solid rgba(232, 93, 144, 0.32); }
+  html[data-theme="dark"] .dango-btn.alt { color: #f9a8c9 !important; }
+  @media (max-width: 760px) { .dango-seo-guide { padding: 20px 18px; } }
+</style>
 <section class="dango-seo-guide" aria-label="Dango Pixel Art Samples and Grid Guide">
   <h1>Dango Pixel Art Maker — Free 16×16 &amp; 32×32 Sprite Generator</h1>
   <p>
