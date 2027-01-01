@@ -329,6 +329,13 @@
     return c;
   }
 
+  function trackExport(action) {
+    try {
+      const g = (window.parent && window.parent.gtag) || window.gtag;
+      if (typeof g === 'function') g('event', 'tool_export', { tool: 'pixel-resizer', action });
+    } catch (_) {}
+  }
+
   function triggerDownload(canvas, suffix) {
     canvas.toBlob((blob) => {
       if (!blob) return;
@@ -337,6 +344,7 @@
       a.download = `${sourceName}-${suffix}.png`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      trackExport(suffix.endsWith('-1x') ? 'download_1x' : 'download_scaled');
       els.statusMsg.textContent = t('exportedOk');
     }, 'image/png');
   }
@@ -486,6 +494,7 @@
       try {
         if (!navigator.clipboard || !window.ClipboardItem) throw new Error('no clipboard');
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        trackExport('copy_png');
         els.statusMsg.textContent = t('copiedOk');
       } catch {
         els.statusMsg.textContent = t('copyFail');

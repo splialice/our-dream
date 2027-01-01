@@ -249,15 +249,24 @@
     });
   });
 
+  function trackExport(action) {
+    try {
+      const g = (window.parent && window.parent.gtag) || window.gtag;
+      if (typeof g === 'function') g('event', 'tool_export', { tool: 'hue-shifter', action });
+    } catch (_) {}
+  }
+
   document.getElementById('copyHexBtn').addEventListener('click', () => {
     const txt = (render._lastShifted || []).join(', ');
     navigator.clipboard?.writeText(txt);
+    trackExport('copy_hex');
     notify('Copied HEX ramp');
   });
 
   document.getElementById('copyCssBtn').addEventListener('click', () => {
     const lines = (render._lastShifted || []).map((c, i) => `  --ramp-${i + 1}: ${c};`);
     navigator.clipboard?.writeText(`:root {\n${lines.join('\n')}\n}`);
+    trackExport('copy_css');
     notify('Copied CSS variables');
   });
 
@@ -275,6 +284,7 @@
     a.href = c.toDataURL('image/png');
     a.download = `hue-shift-palette-${state.hex.slice(1)}.png`;
     a.click();
+    trackExport('download_png');
     notify('Downloaded 1x PNG palette');
   });
 

@@ -365,6 +365,13 @@
     });
   });
 
+  function trackExport(action, extra) {
+    try {
+      const g = (window.parent && window.parent.gtag) || window.gtag;
+      if (typeof g === 'function') g('event', 'tool_export', { tool: 'pixel-outline', action, ...extra });
+    } catch (_) {}
+  }
+
   document.getElementById('downloadBtn').addEventListener('click', () => {
     const img = render._lastOutlined;
     if (!img) return;
@@ -384,6 +391,7 @@
     a.href = out.toDataURL('image/png');
     a.download = `pixel-outline-${state.style}-${state.scale}x.png`;
     a.click();
+    trackExport('download_png', { style: state.style, scale: state.scale });
     statusEl.textContent = `Exported ${out.width}×${out.height} PNG`;
   });
 

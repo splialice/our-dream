@@ -55,6 +55,12 @@ def audit(base):
             path == '/search/'
             or bool(re.match(r'^/page/\d+/$', path))
             or (path.startswith('/tags/') and path.rstrip('/').count('/') >= 2 and counts.get(path, 0) < 3)
+            or path in {
+                '/posts/agent-craze-cost-china.html/',
+                '/posts/hugo-cloudflare-postcss-not-found.html/',
+                '/posts/hugo-site-from-zero-what-broke.html/',
+                '/posts/when-git-push-succeeds-and-nothing-ships.html/',
+            }
         )
         if any('noindex' in r for r in p.robots) and not expected_noindex:
             errors.append(f'unexpected noindex: {path}')

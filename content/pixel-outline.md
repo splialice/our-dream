@@ -1,5 +1,5 @@
 ---
-title: "Pixel Art Outline Generator & Styles Guide (Solid, Colored & Sel-Out)"
+title: "Pixel Art Outline Generator (Solid, Colored & Sel-Out)"
 url: "/pixel-outline/"
 date: 2026-12-23T19:05:00+08:00
 lastmod: 2026-12-23T19:05:00+08:00

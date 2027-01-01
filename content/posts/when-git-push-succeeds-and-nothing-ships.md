@@ -3,6 +3,7 @@ title: "When git push succeeds and nothing ships"
 date: 2026-11-08T19:30:00+08:00
 lastmod: 2026-11-08T19:30:00+08:00
 draft: false
+noindex: true
 author: "Pixel Dango"
 description: "A Cloudflare Pages build died five seconds after a clean git clone. The publish job still reported nine successes. None of the nine articles were live."
 categories: ["Site building"]

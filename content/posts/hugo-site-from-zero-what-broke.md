@@ -4,6 +4,7 @@ slug: hugo-site-from-zero-what-broke
 date: 2026-11-07T10:00:00+08:00
 lastmod: 2026-11-07T10:00:00+08:00
 draft: false
+noindex: true
 description: "A real build log: theme setup, Cloudflare Pages, English interface conversion, and the five problems that cost me the most time. No theory, just what happened and how I fixed it."
 summary: "I built this site over two days. Five things broke. Here is each one, why it broke, and the fix that actually worked."
 tags: ["Hugo", "Cloudflare Pages", "build log", "troubleshooting"]
