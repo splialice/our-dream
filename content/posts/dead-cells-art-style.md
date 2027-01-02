@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "dead cells art style"
 primary_question: "Is Dead Cells hand-drawn pixel art or 3D?"
 answer: "Dead Cells uses flat 2D pixel-art sprite sheets in-game, but its characters and monsters were modeled and animated in 3D first. Artist Thomas Vasseur rendered rigged 3ds Max models at tiny resolution without anti-aliasing to produce crisp pixel frames, exported matching normal maps so flat sprites react to 3D lighting, and layered bold 2D slash effects on top."
+series: "pixel-rendering"
+series_group: "Hybrid 2D/3D Pipelines"
+series_order: 1
+series_note: "Offline 3D rigs baked down to ~50–60px sprites plus normal maps for real-time lighting."
 ---
 
 Give yourself thirty seconds in the opening jail corridor of *Dead Cells*. Roll under a gate. Draw a bow. Slam a hammer into the floorboards.

@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "monomoon art style"
 primary_question: "How does MONOMOON handle pixel art lighting differently from Animal Well?"
 answer: "While Animal Well softens dark caves with rim-light shaders, real-time fluid smoke, and subtle CRT scanlines, MONOMOON keeps its sprites chunky and outlined in pure black, then fades light from hanging bulbs and its floating crescent moon using crisp ordered pixel dithering."
+series: "pixel-rendering"
+series_group: "Low-Res & Pixel Lighting"
+series_order: 4
+series_note: "Chunky black outlines and checkerboard-dithered lamp halos instead of soft glow filters."
 ---
 
 Sit with the cover frame for a second. A tiny white-faced traveler rests on a wooden bench beneath a mossy gazebo. A crescent moon hovers gently beside the roof, and two yellow eyes stare back out of a hollow purple tree.

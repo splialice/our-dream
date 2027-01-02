@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "animal well art style"
 primary_question: "How does Animal Well make such low-resolution pixel art look so glowing and atmospheric?"
 answer: "Animal Well renders at a native 320×180 resolution inside solo developer Billy Basso's custom C++ engine (3840×2160 contains 144× as many pixels). That low pixel budget supports a crucial rim light shader, hand-drawn background normal maps, a full-screen Navier-Stokes fluid simulation for swirling smoke and mist, rippled water reflections, and subtle CRT scanlines over dark cavern palettes."
+series: "pixel-rendering"
+series_group: "Low-Res & Pixel Lighting"
+series_order: 3
+series_note: "320×180 canvas, rim lighting, hand-drawn normal maps, and live fluid smoke."
 ---
 
 Walk into a quiet room in *Animal Well*, and nothing quite looks dead or flat. Two blue cranes stand ankle-deep beside glowing purple lotuses while their reflections shiver across ink-black water. One screen later, a grinning ghost dog bursts right out of a cat statue, dragging a ribbon of hazy violet smoke behind it across tiny pixel bricks.

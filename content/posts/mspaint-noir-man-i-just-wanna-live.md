@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "mspaint noir man i just wanna live"
 primary_question: "Why does the MSPaint-noir art style in Man I Just Wanna Live look so sharp?"
 answer: "JZPS Games treats MS Paint's harsh black-and-white lines like an underground comic book: crisp aliased ink, one loud flat accent color per scene, patterned halftone textures for midtones, and tilted wide-angle framing that carries motion and mood cleanly."
+series: "pixel-rendering"
+series_group: "Low-Res & Pixel Lighting"
+series_order: 5
+series_note: "Hard aliased ink, halftone shadows, and one loud accent color per scene."
 ---
 
 Start with the rain on the window above. White scratches slant across pitch black. Mia stands behind the glass in cold electric blue, looking like the cover of a grim detective story.

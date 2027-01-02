@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "return of the obra dinn art style"
 primary_question: "How does Return of the Obra Dinn stop 1-bit dithering from flickering when the 3D camera moves?"
 answer: "Return of the Obra Dinn renders internally in 8-bit grayscale and converts to 1-bit black and white using tiling dither patterns—combining 8x8 Bayer matrices for ordered shading with 128x128 blue noise for natural surfaces. To stop the dots from swimming like static during camera turns, Lucas Pope projected dither coordinates onto a virtual sphere anchored to camera rotation rather than flat screen space."
+series: "pixel-rendering"
+series_group: "Low-Res & Pixel Lighting"
+series_order: 1
+series_note: "How Lucas Pope kept 1-bit woodcut dithering steady while turning a 3D camera."
 ---
 
 Look at a still screenshot of *Return of the Obra Dinn*, and it reads like a crisp 19th-century woodcut printed on an old Macintosh. Every lantern casts a powdery cone of light across the floorboards. Every coat fold holds clean shadow without a single shade of gray.

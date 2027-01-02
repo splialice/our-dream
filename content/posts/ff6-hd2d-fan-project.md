@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "final fantasy vi hd 2d fan project"
 primary_question: "How does saieno's Final Fantasy VI HD-2D fan project work?"
 answer: "Final Fantasy VI HD-2D runs a user-supplied SNES ROM inside the LakeSnes emulator while a custom OpenGL 4.5 renderer reads each live scene and rebuilds it as a widescreen HD-2D diorama—keeping original character sprites intact while adding dynamic lighting, depth of field, reflections, and 3D models for airships. Pressing F1 toggles between the original SNES view and HD-2D without restarting."
+series: "pixel-rendering"
+series_group: "Hybrid 2D/3D Pipelines"
+series_order: 3
+series_note: "Live LakeSnes emulation paired with a real-time OpenGL 4.5 HD-2D renderer."
 ---
 
 Every time Square Enix announces a new HD-2D remake, the replies always ask the same thing: *what about Final Fantasy VI?*

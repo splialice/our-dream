@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "eastward art style"
 primary_question: "What makes Eastward's pixel art look so warm and three-dimensional?"
 answer: "Eastward starts with dense, hand-drawn 2D pixel art by lead artist Hong Moran, then splits each object into structural layers (such as separating rooftops from walls), rebuilds those parts inside a 3D environment in Pixpil's custom Gii engine, and uses hand-painted bump maps so real-time 3D light falls accurately across every surface."
+series: "pixel-rendering"
+series_group: "Hybrid 2D/3D Pipelines"
+series_order: 2
+series_note: "Hand-drawn 2D art split into 3D layers with painted bump maps inside Pixpil's Gii engine."
 ---
 
 Step onto the subway stairs in *Eastward*, and it feels like walking straight into a crowded Saturday afternoon nobody bothered to tidy up for the camera. AC units hang crooked off stacked brick walls. Power lines tangle above the chain-link fence. A guy in a tired suit waits beside a peeling `SUBWAY` sign while a bright neon signboard leans over the stairwell.

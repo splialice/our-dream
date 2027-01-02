@@ -14,6 +14,10 @@ comments: true
 primary_keyword: "a short hike art style"
 primary_question: "How does A Short Hike achieve its chunky handheld pixel art look in a 3D open world?"
 answer: "A Short Hike renders normal 3D models into a low-resolution camera buffer using point sampling (nearest-neighbor filtering), which turns diagonal 3D edges into crisp staircase pixels while keeping dialogue boxes on a separate high-resolution UI layer. Broad, untextured color planes prevent the low-res filter from shimmering into noisy static as the camera moves."
+series: "pixel-rendering"
+series_group: "Low-Res & Pixel Lighting"
+series_order: 2
+series_note: "A low-res 3D camera buffer paired with crisp high-res dialogue boxes."
 ---
 
 Climbing Hawk Peak in *A Short Hike* feels like flipping through a warm, dog-eared travel sketchbook. You start near a wooden ranger cabin surrounded by red and mustard autumn trees, jog across a sandy cove dotted with bright beach umbrellas, and eventually glide above golden clouds toward a snowy summit.
