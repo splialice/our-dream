@@ -11,6 +11,10 @@ tags: ["Fake OS", "Game design"]
 categories: ["Game design"]
 cover: "/img/covers/why-roottrees-search-was-simple.webp"
 comments: true
+series: "game-ui"
+series_group: "Fake OS & Diegetic Interfaces"
+series_order: 2
+series_note: "How a Game Jam search shortcut evolved into a two-way research notebook."
 ---
 
 The original search engine in *The Roottrees Are Dead* was not documented as a deliberate attempt to recreate the limitations of 1998. Jeremy Johnston said its simplicity came from the need to build something quickly for a Game Jam, alongside his technical limitations. A few months later, he listed "better search abilities" among the improvements the game needed. The Steam remake then turned that shortcut into a research notebook with two-way links back to sources.

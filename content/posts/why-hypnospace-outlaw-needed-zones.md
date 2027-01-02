@@ -11,6 +11,10 @@ tags: ["Fake OS", "Game design"]
 categories: ["Game design"]
 cover: "/img/covers/why-hypnospace-outlaw-needed-zones.webp"
 comments: true
+series: "game-ui"
+series_group: "Fake OS & Diegetic Interfaces"
+series_order: 1
+series_note: "Why a fictional 1999 web needed corporate zones to turn nostalgia into playable puzzles."
 ---
 
 *Hypnospace Outlaw* was released on 12 March 2019 and asks the player to police a fictional 1999 internet. Its [official site](https://www.hypnospace.net/) describes the job as seeking out content "in violation of Hypnospace law by exploring a massive, detailed, fictional internet". The hard part was never the policing. It was making that mass of pages findable without handing the player a list of links.
